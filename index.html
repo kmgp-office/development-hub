@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WQMRWzvxGN+rMqPayai7UdTl2ff310whBq/LKCDplh8='; style-src 'unsafe-inline'; connect-src https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+<title>통합 개발 허브</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f4;--card:#fff;--ink:#1d2623;--sub:#5b6763;--line:#d9dfdb;--accent:#0b6b57;--warn:#96500a;--warnbg:#fff4e2}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2321;--ink:#e7edea;--sub:#a3b0ab;--line:#35403c;--accent:#6fcfb6;--warn:#f0b56c;--warnbg:#33281a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
+h1{font-size:1.4rem;margin:0}h2{font-size:1.05rem;margin:28px 0 10px}h3{font-size:1rem;margin:20px 0 4px}
+.sub{color:var(--sub);font-size:.88rem}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
+input{flex:1 1 220px;min-width:0}select{flex:0 1 220px;min-width:0}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;color:inherit;text-decoration:none}
+a.card:hover,a:focus-visible,input:focus-visible,select:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+a.card.wait{background:var(--warnbg);border-color:var(--warn)}
+.card b{display:block}.card p{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.old{color:var(--warn);font-weight:700}.empty{color:var(--sub);margin:0}
+.text{white-space:pre-wrap;margin:0}.back{display:inline-block;padding:10px 0;color:var(--accent)}
+button{font:inherit;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#actions{display:flex;gap:8px;margin-top:12px}#actions:empty,#note:empty{display:none}#note{margin:8px 0 0}.gate{padding:48px 0;text-align:center}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>통합 개발 허브</h1><span class="sub" id="at"></span></header>
+<div id="actions"></div><p class="sub" id="note" role="status"></p>
+<main id="main"></main>
+<noscript>이 화면을 보려면 JavaScript가 필요합니다. NOW.md에서도 같은 내용을 볼 수 있습니다.</noscript>
+</div>
+<script>
+let hub = /*HUB_DATA*/null, docs = [];
+const $ = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const when = (s) => { const d = new Date(s); return isNaN(d) ? s : d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+const hours = (s) => (Date.now() - new Date(s)) / 36e5;
+const name = (id) => (hub.projects.find((x) => x.meta.id === id) || { meta: { name: id } }).meta.name;
+const main = document.getElementById('main');
+let q = '', project = '';
+function card(d) {
+  const m = d.meta, task = d.file.startsWith('tasks/');
+  const sub = $('span', { className: 'sub' }, `${m.id} · ${name(m.project)} · ${when(m.updated)}`);
+  const c = $('a', { className: 'card' + (['승인대기', '완료확인'].includes(m.status) ? ' wait' : ''), href: '#' + m.id }, $('b', { textContent: m.title }), sub);
+  if (m.owner) c.append($('div', { className: 'sub' }, '담당 ' + m.owner));
+  if (m.status === '진행' && hours(m.updated) > 2) c.append($('div', { className: 'old' }, `${Math.floor(hours(m.updated))}시간 동안 기록 없음`));
+  c.append($('p', { textContent: m.status === '완료확인' ? '완료 확인 요청: ' + d.sections['현재 상태'] : task ? '다음: ' + d.sections['다음 행동'] : d.sections[m.status === '승인대기' ? '결정할 내용' : '결정'] }));
+  return c;
+}
+function home() {
+  const box = $('div');
+  const draw = () => {
+    const f = docs.filter((d) => (!project || d.meta.project === project) && (!q || JSON.stringify([d.meta, d.sections]).toLowerCase().includes(q.toLowerCase())))
+      .sort((a, b) => b.meta.updated.localeCompare(a.meta.updated));
+    const group = (title, st, empty) => { const r = f.filter((d) => st.includes(d.meta.status)); return r.length || empty ? [$('h2', { textContent: `${title} ${r.length}` }), r.length ? $('div', { className: 'list' }, ...r.map(card)) : $('p', { className: 'empty', textContent: q || project ? '조건에 맞는 항목이 없습니다.' : empty })] : []; };
+    box.replaceChildren(...group('내 결정이 필요한 일', ['승인대기', '완료확인'], '지금 결정할 일이 없습니다.'), ...group('진행 중', ['진행'], '진행 중인 작업이 없습니다. PC에서 AI에게 새 작업을 요청하면 여기에 나타납니다.'),
+      ...group('이어받을 수 있는 작업', ['대기']), ...group('보류', ['보류']), ...group('확정·반려한 결정', ['확정', '반려']), ...group('완료', ['완료']));
+  };
+  const s = $('input', { type: 'search', placeholder: '제목, 내용, 번호 검색', value: q, oninput: () => { q = s.value.trim(); draw(); } }); s.setAttribute('aria-label', '검색');
+  const sel = $('select', { onchange: () => { project = sel.value; draw(); } }, $('option', { value: '', textContent: '모든 프로젝트' }), ...hub.projects.map((x) => $('option', { value: x.meta.id, textContent: x.meta.name }))); sel.value = project; sel.setAttribute('aria-label', '프로젝트');
+  main.replaceChildren($('div', { className: 'tools' }, s, sel), box); draw();
+}
+function detail(d) {
+  const m = d.meta;
+  const a = $('article', {}, $('span', { className: 'sub' }, `${m.id} · ${name(m.project)} · ${m.status}${m.owner ? ' · 담당 ' + m.owner : ''} · ${when(m.updated)}`), $('h2', { textContent: m.title, style: 'margin-top:4px' }));
+  const order = ['결정할 내용', '결정', '현재 상태', '다음 행동', '목표', '완료 기준', '제외 범위', '검증', '저장소 상태'];
+  for (const k of [...order.filter((k) => d.sections[k]), ...Object.keys(d.sections).filter((k) => !order.includes(k) && d.sections[k])]) a.append($('h3', { textContent: k }), $('p', { className: 'text', textContent: d.sections[k].replace(/^### /gm, '■ ') }));
+  if (m.approval) a.append($('h3', { textContent: '승인 근거' }), $('p', { className: 'text', textContent: m.approval }));
+  main.replaceChildren($('a', { className: 'back', href: '#', textContent: '← 목록' }), a);
+}
+const route = () => { const d = docs.find((x) => '#' + x.meta.id === location.hash); d ? detail(d) : home(); };
+function start(data) {
+  const y = scrollY; hub = data; docs = [...hub.tasks, ...hub.decisions];
+  document.getElementById('at').textContent = '갱신 ' + when(hub.at);
+  route(); scrollTo(0, y);
+}
+addEventListener('hashchange', () => { if (hub) { route(); scrollTo(0, 0); } });
+// 스마트폰 화면의 로그인·읽기 부분. hub.cjs build가 mobile/index.html 안에 넣는다. Node에서 실행하는 파일이 아니다.
+// 페이지에는 허브 내용이 없다. 로그인한 사람의 구글 드라이브에서 hub-data.json만 읽는다(쓰기 요청 없음).
+const CLIENT = '410790994085-lrdiv5c9ri364bff9sgs69q7shjl11s8.apps.googleusercontent.com', SCOPE = 'https://www.googleapis.com/auth/drive.file', KEY = 'hub.session', STATE = 'hub.state';
+const API = 'https://www.googleapis.com/drive/v3/files';
+const here = location.origin + location.pathname;
+const session = () => { try { const s = JSON.parse(sessionStorage.getItem(KEY)); return s && s.until > Date.now() ? s : null; } catch { return null; } };
+function gate(message) {
+  document.getElementById('at').textContent = '';
+  main.replaceChildren($('section', { className: 'gate' }, $('p', { textContent: message || '백업에 사용하는 구글 계정으로 로그인하세요.' }), $('button', { textContent: 'Google로 로그인', onclick: login })));
+}
+function login() {
+  const state = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  sessionStorage.setItem(STATE, JSON.stringify({ state, hash: location.hash }));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: here, response_type: 'token', scope: SCOPE, state }));
+}
+function logout() { sessionStorage.removeItem(KEY); hub = null; docs = []; history.replaceState(null, '', here); gate('로그아웃했습니다.'); }
+function returned() { // 구글에서 돌아왔을 때: 주소의 승인값을 바로 지우고, 내가 시작한 로그인인지 확인한다
+  const r = new URLSearchParams(location.hash.slice(1));
+  if (!r.has('state')) return '';
+  let saved = {}; try { saved = JSON.parse(sessionStorage.getItem(STATE)) || {}; } catch { /* 없음 */ }
+  sessionStorage.removeItem(STATE);
+  history.replaceState(null, '', here + (/^#[TD]-\d+$/.test(saved.hash) ? saved.hash : ''));
+  if (!saved.state || saved.state !== r.get('state')) return '로그인 확인값이 맞지 않습니다. 다시 로그인하세요.';
+  if (r.has('error')) return r.get('error') === 'access_denied' ? '로그인을 취소했거나 권한을 허용하지 않았습니다.' : '로그인하지 못했습니다. (' + r.get('error').slice(0, 40) + ')';
+  if (!(r.get('scope') || '').split(' ').includes(SCOPE)) return '드라이브 파일 권한을 허용해야 볼 수 있습니다.';
+  sessionStorage.setItem(KEY, JSON.stringify({ bearer: r.get('access_token'), until: Date.now() + (Number(r.get('expires_in')) - 60) * 1000 }));
+  return '';
+}
+async function get(url) {
+  const s = session(); if (!s) throw new Error('login');
+  const r = await fetch(url, { headers: { Authorization: 'Bearer ' + s.bearer }, cache: 'no-store' });
+  if (r.status === 401) { sessionStorage.removeItem(KEY); throw new Error('login'); }
+  if (!r.ok) throw new Error('드라이브 응답 오류 ' + r.status);
+  return r.json();
+}
+let busy = false, fileId = '';
+async function refresh() {
+  if (busy) return; busy = true;
+  try {
+    if (!fileId) {
+      const found = await get(API + '?' + new URLSearchParams({ q: "name = 'hub-data.json' and trashed = false", orderBy: 'modifiedTime desc', pageSize: '1', fields: 'files(id)' }));
+      if (!found.files.length) { gate('이 계정에서 허브 백업을 찾지 못했습니다. 백업에 사용하는 계정인지 확인하세요.'); return; }
+      fileId = found.files[0].id;
+    }
+    const data = await get(API + '/' + encodeURIComponent(fileId) + '?alt=media');
+    if (!hub || hub.at !== data.at) start(data);
+    document.getElementById('note').textContent = '';
+  } catch (e) {
+    if (e.message === 'login') gate(hub ? '로그인 시간이 끝났습니다. 다시 로그인하세요.' : '');
+    else if (hub) document.getElementById('note').textContent = '새로 고치지 못했습니다. 앞서 받은 내용입니다.';
+    else gate('내용을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요. (' + e.message.slice(0, 60) + ')');
+  } finally { busy = false; }
+}
+const actions = document.getElementById('actions');
+actions.append($('button', { textContent: '새로 고침', onclick: () => session() ? refresh() : gate() }), $('button', { textContent: '로그아웃', onclick: logout }));
+const problem = returned();
+if (problem) gate(problem); else if (session()) { main.replaceChildren($('p', { className: 'empty', textContent: '불러오는 중…' })); refresh(); } else gate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && hub) refresh(); });
+setInterval(() => { if (!document.hidden && hub) refresh(); }, 60000);
+
+</script>
+</body>
+</html>
