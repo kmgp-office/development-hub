@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WQMRWzvxGN+rMqPayai7UdTl2ff310whBq/LKCDplh8='; style-src 'unsafe-inline'; connect-src https://www.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GH5KB62DcKnZVDAIna2X8lkni4b9Mw8vjzmbvOmJ9V8='; style-src 'unsafe-inline'; connect-src https://www.googleapis.com; img-src blob:; base-uri 'none'; form-action 'none'">
 <title>통합 개발 허브</title>
 <style>
 :root{color-scheme:light dark;--bg:#f5f6f4;--card:#fff;--ink:#1d2623;--sub:#5b6763;--line:#d9dfdb;--accent:#0b6b57;--warn:#96500a;--warnbg:#fff4e2}
@@ -20,15 +20,19 @@ h1{font-size:1.4rem;margin:0}h2{font-size:1.05rem;margin:28px 0 10px}h3{font-siz
 input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
 input{flex:1 1 220px;min-width:0}select{flex:0 1 220px;min-width:0}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;color:inherit;text-decoration:none}
+.multi>a{color:inherit;text-decoration:none}.multi>a:hover{text-decoration:underline}.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.go a{flex:1 1 130px;text-align:center;padding:9px 12px;min-height:44px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);background:var(--card);text-decoration:none}.go a.main{background:var(--accent);color:var(--card);font-weight:700}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;color:inherit;text-decoration:none}
 a.card:hover,a:focus-visible,input:focus-visible,select:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
-a.card.wait{background:var(--warnbg);border-color:var(--warn)}
+.card.wait{background:var(--warnbg);border-color:var(--warn)}
 .card b{display:block}.card p{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .old{color:var(--warn);font-weight:700}.empty{color:var(--sub);margin:0}
 .text{white-space:pre-wrap;margin:0}.back{display:inline-block;padding:10px 0;color:var(--accent)}
 button{font:inherit;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 #actions{display:flex;gap:8px;margin-top:12px}#actions:empty,#note:empty{display:none}#note{margin:8px 0 0}.gate{padding:48px 0;text-align:center}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:auto}figure img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}figure.full img{width:auto;max-width:none;cursor:zoom-out}figcaption{padding:8px 12px;position:sticky;left:0}
+.tabs{display:flex;gap:8px;margin:14px 0;border-bottom:1px solid var(--line);padding-bottom:12px}.tabs button{flex:1}.tabs button[aria-selected=true]{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.toc button{padding:6px 12px}.links{display:flex;flex-direction:column}
 article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
 </style>
 </head>
@@ -45,46 +49,79 @@ const when = (s) => { const d = new Date(s); return isNaN(d) ? s : d.toLocaleStr
 const hours = (s) => (Date.now() - new Date(s)) / 36e5;
 const name = (id) => (hub.projects.find((x) => x.meta.id === id) || { meta: { name: id } }).meta.name;
 const main = document.getElementById('main');
-let q = '', project = '';
+let q = '', project = '', tab = '', tabOf = ''; const TO_AGENT = '전달: ';
+async function copy(t, b) {
+  try { await navigator.clipboard.writeText(t); } catch { const x = $('textarea', { value: t }); document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); }
+  b.textContent = '복사했습니다'; setTimeout(() => { b.textContent = '메시지 복사'; }, 2000);
+}
+let picture = (img, file) => { img.src = '../plans/images/' + file; }; // 스마트폰 화면은 드라이브에서 읽도록 바꾼다
+function text(s) { // 그림 줄만 그림으로 바꾸고 나머지는 글자 그대로 보인다
+  const out = []; let buf = [];
+  const flush = () => { const t = buf.join('\n').trim(); if (t) out.push($('p', { className: 'text', textContent: t.replace(/^### /gm, '■ ') })); buf = []; };
+  for (const l of s.split('\n')) {
+    const m = /^!\[([^\]]*)\]\(images\/([\w.-]+)\)$/.exec(l), size = m && (hub.images || {})[m[2]];
+    if (!size) { buf.push(l); continue; }
+    flush();
+    const img = $('img', { alt: m[1], width: size[0], height: size[1] }), f = $('figure', {}, img, $('figcaption', { className: 'sub', textContent: m[1] + ' · 누르면 원래 크기' }));
+    img.onclick = () => f.classList.toggle('full'); picture(img, m[2]); out.push(f);
+  }
+  flush(); return out;
+}
+const plansOf = (d) => docs.filter((x) => x.file.startsWith('plans/') && x.meta.task === d.meta.id);
+const unseen = (d) => (d.file.startsWith('plans/') ? [d] : plansOf(d)).filter((x) => x.meta.review === '확인대기'); // 사용자의 화면 확인을 기다리는 기획서
+const linked = (d) => d.file.startsWith('plans/') && hub.tasks.some((x) => x.meta.id === d.meta.task); // 작업 카드 안에서 보인다
 function card(d) {
-  const m = d.meta, task = d.file.startsWith('tasks/');
+  const m = d.meta, task = d.file.startsWith('tasks/'), plan = d.file.startsWith('plans/');
   const sub = $('span', { className: 'sub' }, `${m.id} · ${name(m.project)} · ${when(m.updated)}`);
-  const c = $('a', { className: 'card' + (['승인대기', '완료확인'].includes(m.status) ? ' wait' : ''), href: '#' + m.id }, $('b', { textContent: m.title }), sub);
+  const mine = task ? plansOf(d) : [], ask = unseen(d), b = $('b', { textContent: m.title });
+  const c = $(mine.length ? 'div' : 'a', { className: 'card' + (mine.length ? ' multi' : '') + (ask.length || ['승인대기', '완료확인'].includes(m.status) ? ' wait' : '') }, mine.length ? $('a', { href: '#' + m.id }, b) : b, sub);
+  if (!mine.length) c.href = '#' + m.id;
   if (m.owner) c.append($('div', { className: 'sub' }, '담당 ' + m.owner));
   if (m.status === '진행' && hours(m.updated) > 2) c.append($('div', { className: 'old' }, `${Math.floor(hours(m.updated))}시간 동안 기록 없음`));
-  c.append($('p', { textContent: m.status === '완료확인' ? '완료 확인 요청: ' + d.sections['현재 상태'] : task ? '다음: ' + d.sections['다음 행동'] : d.sections[m.status === '승인대기' ? '결정할 내용' : '결정'] }));
+  if (ask.length) c.append($('p', { textContent: `화면 확인 필요: ${ask.map((x) => x.meta.id).join(', ')}의 화면을 보고 맞는지, 고칠 점이 있는지 AI에게 알려 주세요.` }));
+  if (!ask.length || m.status === '완료확인') c.append($('p', { textContent: plan ? Object.keys(d.sections).filter((k) => !k.startsWith(TO_AGENT)).join(' · ') : m.status === '완료확인' ? '완료 확인 요청: ' + d.sections['현재 상태'] : task ? '다음: ' + d.sections['다음 행동'] : d.sections[m.status === '승인대기' ? '결정할 내용' : '결정'] }));
+  if (mine.length) c.append($('div', { className: 'go' }, ...mine.map((x) => $('a', { className: 'main', href: '#' + x.meta.id, textContent: mine.length > 1 ? '기획서 ' + x.meta.id : '기획서 보기' })), $('a', { href: '#' + m.id, textContent: '작업 기록' })));
   return c;
 }
 function home() {
   const box = $('div');
   const draw = () => {
-    const f = docs.filter((d) => (!project || d.meta.project === project) && (!q || JSON.stringify([d.meta, d.sections]).toLowerCase().includes(q.toLowerCase())))
+    const f = docs.filter((d) => (!project || d.meta.project === project) && (!q || JSON.stringify([d, ...plansOf(d)].map((x) => [x.meta, x.sections])).toLowerCase().includes(q.toLowerCase())))
       .sort((a, b) => b.meta.updated.localeCompare(a.meta.updated));
-    const group = (title, st, empty) => { const r = f.filter((d) => st.includes(d.meta.status)); return r.length || empty ? [$('h2', { textContent: `${title} ${r.length}` }), r.length ? $('div', { className: 'list' }, ...r.map(card)) : $('p', { className: 'empty', textContent: q || project ? '조건에 맞는 항목이 없습니다.' : empty })] : []; };
-    box.replaceChildren(...group('내 결정이 필요한 일', ['승인대기', '완료확인'], '지금 결정할 일이 없습니다.'), ...group('진행 중', ['진행'], '진행 중인 작업이 없습니다. PC에서 AI에게 새 작업을 요청하면 여기에 나타납니다.'),
-      ...group('이어받을 수 있는 작업', ['대기']), ...group('보류', ['보류']), ...group('확정·반려한 결정', ['확정', '반려']), ...group('완료', ['완료']));
+    const top = (d) => ['승인대기', '완료확인'].includes(d.meta.status) || (unseen(d).length > 0 && !linked(d));
+    const group = (title, st, empty) => { const r = f.filter(typeof st === 'function' ? st : (d) => st.includes(d.meta.status) && !top(d)); return r.length || empty ? [$('h2', { textContent: `${title} ${r.length}` }), r.length ? $('div', { className: 'list' }, ...r.map(card)) : $('p', { className: 'empty', textContent: q || project ? '조건에 맞는 항목이 없습니다.' : empty })] : []; };
+    box.replaceChildren(...group('내 결정이 필요한 일', top, '지금 결정할 일이 없습니다.'), ...group('진행 중', ['진행'], '진행 중인 작업이 없습니다. PC에서 AI에게 새 작업을 요청하면 여기에 나타납니다.'),
+      ...group('작업 시작 전 기획서', (d) => d.file.startsWith('plans/') && !linked(d) && !top(d)),
+      ...group('대기 중인 작업', ['대기']), ...group('보류', ['보류']), ...group('확정·반려한 결정', ['확정', '반려']), ...group('완료', ['완료']));
   };
   const s = $('input', { type: 'search', placeholder: '제목, 내용, 번호 검색', value: q, oninput: () => { q = s.value.trim(); draw(); } }); s.setAttribute('aria-label', '검색');
   const sel = $('select', { onchange: () => { project = sel.value; draw(); } }, $('option', { value: '', textContent: '모든 프로젝트' }), ...hub.projects.map((x) => $('option', { value: x.meta.id, textContent: x.meta.name }))); sel.value = project; sel.setAttribute('aria-label', '프로젝트');
   main.replaceChildren($('div', { className: 'tools' }, s, sel), box); draw();
 }
+const link = (d) => $('a', { className: 'back', href: '#' + d.meta.id, textContent: (d.file.startsWith('plans/') ? '기획서 ' : '작업 ') + d.meta.id + ' ' + d.meta.title });
 function detail(d) {
-  const m = d.meta;
-  const a = $('article', {}, $('span', { className: 'sub' }, `${m.id} · ${name(m.project)} · ${m.status}${m.owner ? ' · 담당 ' + m.owner : ''} · ${when(m.updated)}`), $('h2', { textContent: m.title, style: 'margin-top:4px' }));
-  const order = ['결정할 내용', '결정', '현재 상태', '다음 행동', '목표', '완료 기준', '제외 범위', '검증', '저장소 상태'];
-  for (const k of [...order.filter((k) => d.sections[k]), ...Object.keys(d.sections).filter((k) => !order.includes(k) && d.sections[k])]) a.append($('h3', { textContent: k }), $('p', { className: 'text', textContent: d.sections[k].replace(/^### /gm, '■ ') }));
-  if (m.approval) a.append($('h3', { textContent: '승인 근거' }), $('p', { className: 'text', textContent: m.approval }));
+  const m = d.meta, plan = d.file.startsWith('plans/');
+  const a = $('article', {}, $('span', { className: 'sub' }, `${m.id} · ${name(m.project)} · ${plan ? '기획서' + (m.review ? ' · ' + ({ 확인대기: '사용자 확인 대기', 확인: '사용자 확인함', 수정요청: '수정 요청함' }[m.review] || m.review) : '') : m.status}${m.owner ? ' · 담당 ' + m.owner : ''} · ${when(m.updated)}`), $('h2', { textContent: m.title, style: 'margin-top:4px' }), $('div', { className: 'links' }, ...docs.filter((x) => plan ? x.meta.id === m.task : x.file.startsWith('plans/') && x.meta.task === m.id).map(link)));
+  if (tabOf !== m.id) { tab = ''; tabOf = m.id; }
+  if (plan) a.append($('div', { className: 'tabs', role: 'tablist' }, ...[['', '화면 확인'], ['agent', '에이전트 전달']].map(([v, label]) => { const b = $('button', { textContent: label, role: 'tab', onclick: () => { tab = v; detail(d); } }); b.setAttribute('aria-selected', String(tab === v)); return b; })));
+  const shown = Object.keys(d.sections).filter((k) => d.sections[k] && (!plan || k.startsWith(TO_AGENT) === (tab === 'agent')));
+  if (plan && tab === 'agent') a.append($('button', { textContent: '메시지 복사', onclick: (e) => copy(`[기획서 ${m.id}] ${m.title}\n\n` + shown.map((k) => `## ${k.slice(TO_AGENT.length)}\n\n${d.sections[k]}`).join('\n\n'), e.target) }));
+  const heads = [], toc = $('nav', { className: 'toc' }); if (plan && tab !== 'agent') a.append(toc);
+  const order = plan ? [] : ['결정할 내용', '결정', '현재 상태', '다음 행동', '목표', '완료 기준', '제외 범위', '검증', '저장소 상태'];
+  for (const k of [...order.filter((k) => d.sections[k]), ...shown.filter((k) => !order.includes(k))]) { const h = $('h3', { textContent: plan && tab === 'agent' ? k.slice(TO_AGENT.length) : k }); heads.push(h); a.append(h, ...text(d.sections[k])); }
+  if (plan) toc.append(...heads.map((h) => $('button', { textContent: h.textContent, onclick: () => h.scrollIntoView() })));
+  if (m.approval) a.append($('h3', { textContent: plan ? '사용자 확인 결과' : '승인 근거' }), $('p', { className: 'text', textContent: m.approval }));
   main.replaceChildren($('a', { className: 'back', href: '#', textContent: '← 목록' }), a);
 }
 const route = () => { const d = docs.find((x) => '#' + x.meta.id === location.hash); d ? detail(d) : home(); };
 function start(data) {
-  const y = scrollY; hub = data; docs = [...hub.tasks, ...hub.decisions];
+  const y = scrollY; hub = data; docs = [...hub.tasks, ...hub.decisions, ...(hub.plans || [])];
   document.getElementById('at').textContent = '갱신 ' + when(hub.at);
   route(); scrollTo(0, y);
 }
 addEventListener('hashchange', () => { if (hub) { route(); scrollTo(0, 0); } });
 // 스마트폰 화면의 로그인·읽기 부분. hub.cjs build가 mobile/index.html 안에 넣는다. Node에서 실행하는 파일이 아니다.
-// 페이지에는 허브 내용이 없다. 로그인한 사람의 구글 드라이브에서 hub-data.json만 읽는다(쓰기 요청 없음).
+// 페이지에는 허브 내용이 없다. 로그인한 사람의 구글 드라이브에서 hub-data.json과 기획서 그림만 읽는다(쓰기 요청 없음).
 const CLIENT = '410790994085-lrdiv5c9ri364bff9sgs69q7shjl11s8.apps.googleusercontent.com', SCOPE = 'https://www.googleapis.com/auth/drive.file', KEY = 'hub.session', STATE = 'hub.state';
 const API = 'https://www.googleapis.com/drive/v3/files';
 const here = location.origin + location.pathname;
@@ -98,34 +135,50 @@ function login() {
   sessionStorage.setItem(STATE, JSON.stringify({ state, hash: location.hash }));
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: here, response_type: 'token', scope: SCOPE, state }));
 }
-function logout() { sessionStorage.removeItem(KEY); hub = null; docs = []; history.replaceState(null, '', here); gate('로그아웃했습니다.'); }
+function logout() { sessionStorage.removeItem(KEY); for (const u of pictures.values()) URL.revokeObjectURL(u); pictures.clear(); hub = null; docs = []; history.replaceState(null, '', here); gate('로그아웃했습니다.'); }
 function returned() { // 구글에서 돌아왔을 때: 주소의 승인값을 바로 지우고, 내가 시작한 로그인인지 확인한다
   const r = new URLSearchParams(location.hash.slice(1));
   if (!r.has('state')) return '';
   let saved = {}; try { saved = JSON.parse(sessionStorage.getItem(STATE)) || {}; } catch { /* 없음 */ }
   sessionStorage.removeItem(STATE);
-  history.replaceState(null, '', here + (/^#[TD]-\d+$/.test(saved.hash) ? saved.hash : ''));
+  history.replaceState(null, '', here + (/^#[TDP]-\d+$/.test(saved.hash) ? saved.hash : ''));
   if (!saved.state || saved.state !== r.get('state')) return '로그인 확인값이 맞지 않습니다. 다시 로그인하세요.';
   if (r.has('error')) return r.get('error') === 'access_denied' ? '로그인을 취소했거나 권한을 허용하지 않았습니다.' : '로그인하지 못했습니다. (' + r.get('error').slice(0, 40) + ')';
   if (!(r.get('scope') || '').split(' ').includes(SCOPE)) return '드라이브 파일 권한을 허용해야 볼 수 있습니다.';
   sessionStorage.setItem(KEY, JSON.stringify({ bearer: r.get('access_token'), until: Date.now() + (Number(r.get('expires_in')) - 60) * 1000 }));
   return '';
 }
-async function get(url) {
+async function get(url, kind = 'json') {
   const s = session(); if (!s) throw new Error('login');
   const r = await fetch(url, { headers: { Authorization: 'Bearer ' + s.bearer }, cache: 'no-store' });
   if (r.status === 401) { sessionStorage.removeItem(KEY); throw new Error('login'); }
   if (!r.ok) throw new Error('드라이브 응답 오류 ' + r.status);
-  return r.json();
+  return r[kind]();
 }
+const search = async (file) => (await get(API + '?' + new URLSearchParams({ q: `name = '${file}' and trashed = false`, orderBy: 'modifiedTime desc', pageSize: '1', fields: 'files(id)' }))).files;
+const pictures = new Map(); let line = Promise.resolve();
+picture = (img, file) => { // 한 장씩 차례로 받고, 내용이 같으면 다시 받지 않는다
+  const key = file + hub.images[file][2];
+  const load = async () => {
+    if (!img.isConnected && !pictures.has(key)) return;
+    try {
+      if (!pictures.has(key)) {
+        const [found] = await search(file); if (!found) throw new Error('아직 백업되지 않았습니다');
+        pictures.set(key, URL.createObjectURL(await get(API + '/' + encodeURIComponent(found.id) + '?alt=media', 'blob')));
+      }
+      img.src = pictures.get(key);
+    } catch (e) { img.alt = '그림을 불러오지 못했습니다. 새로 고침 뒤 다시 여세요. (' + (e.message === 'login' ? '로그인 필요' : e.message.slice(0, 60)) + ')'; }
+  };
+  line = line.then(load);
+};
 let busy = false, fileId = '';
 async function refresh() {
   if (busy) return; busy = true;
   try {
     if (!fileId) {
-      const found = await get(API + '?' + new URLSearchParams({ q: "name = 'hub-data.json' and trashed = false", orderBy: 'modifiedTime desc', pageSize: '1', fields: 'files(id)' }));
-      if (!found.files.length) { gate('이 계정에서 허브 백업을 찾지 못했습니다. 백업에 사용하는 계정인지 확인하세요.'); return; }
-      fileId = found.files[0].id;
+      const found = await search('hub-data.json');
+      if (!found.length) { gate('이 계정에서 허브 백업을 찾지 못했습니다. 백업에 사용하는 계정인지 확인하세요.'); return; }
+      fileId = found[0].id;
     }
     const data = await get(API + '/' + encodeURIComponent(fileId) + '?alt=media');
     if (!hub || hub.at !== data.at) start(data);
