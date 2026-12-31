@@ -5,51 +5,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GH5KB62DcKnZVDAIna2X8lkni4b9Mw8vjzmbvOmJ9V8='; style-src 'unsafe-inline'; connect-src https://www.googleapis.com; img-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l3wHp2urITrk/W0HjnZFb1k0XIgKJb3rGVeuAsK1c2Q='; style-src 'unsafe-inline'; connect-src https://www.googleapis.com; img-src blob:; base-uri 'none'; form-action 'none'">
 <title>통합 개발 허브</title>
 <style>
-:root{color-scheme:light dark;--bg:#f5f6f4;--card:#fff;--ink:#1d2623;--sub:#5b6763;--line:#d9dfdb;--accent:#0b6b57;--warn:#96500a;--warnbg:#fff4e2}
-@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2321;--ink:#e7edea;--sub:#a3b0ab;--line:#35403c;--accent:#6fcfb6;--warn:#f0b56c;--warnbg:#33281a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-.wrap{max-width:1040px;margin:auto;padding:20px 16px 60px}
-header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between}
-h1{font-size:1.4rem;margin:0}h2{font-size:1.05rem;margin:28px 0 10px}h3{font-size:1rem;margin:20px 0 4px}
-.sub{color:var(--sub);font-size:.88rem}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
-input{flex:1 1 220px;min-width:0}select{flex:0 1 220px;min-width:0}
-.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.multi>a{color:inherit;text-decoration:none}.multi>a:hover{text-decoration:underline}.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.go a{flex:1 1 130px;text-align:center;padding:9px 12px;min-height:44px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);background:var(--card);text-decoration:none}.go a.main{background:var(--accent);color:var(--card);font-weight:700}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;color:inherit;text-decoration:none}
-a.card:hover,a:focus-visible,input:focus-visible,select:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
-.card.wait{background:var(--warnbg);border-color:var(--warn)}
-.card b{display:block}.card p{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.old{color:var(--warn);font-weight:700}.empty{color:var(--sub);margin:0}
-.text{white-space:pre-wrap;margin:0}.back{display:inline-block;padding:10px 0;color:var(--accent)}
-button{font:inherit;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-#actions{display:flex;gap:8px;margin-top:12px}#actions:empty,#note:empty{display:none}#note{margin:8px 0 0}.gate{padding:48px 0;text-align:center}
+:root{color-scheme:light dark;--bg:#f4f6fa;--top:#fff;--panel:#fff;--hover:#f3f6fb;--deep:#f0f3f8;--ink:#1a2434;--sub:#58667b;--line:#d5dce7;--edge:#b7c2d3;--chip:#e3ecf8;--chipink:#1f4a80;--on:#fff;--need:#9a5a00;--run:#1f5fb0;--idle:#5a6180;--ok:#0b7259;--fix:#b3303a}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1119;--top:#111721;--panel:#161d29;--hover:#1c2534;--deep:#111722;--ink:#edf2fa;--sub:#9caabe;--line:#293141;--edge:#3a475b;--chip:#27364a;--chipink:#c4ddff;--on:#092722;--need:#ffc16b;--run:#85baff;--idle:#b3b9d3;--ok:#55dfbb;--fix:#ff8b91}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button,select{cursor:pointer}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}h1,h2,h3,p{margin:0}.sub{color:var(--sub);font-size:13px}.bad{color:var(--need);font-weight:700}.bad:empty,#note:empty,#actions:empty{display:none}
+svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:1px solid var(--line);background:var(--top)}header>div,main,#note{width:min(1140px,92%);margin:auto}header>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;min-height:68px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.brand svg{width:28px;height:28px;stroke:none;fill:var(--ok)}.brand .b{fill:var(--run)}.right{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}#actions{display:flex;gap:6px}#actions button{border:1px solid var(--edge);background:none;border-radius:8px;padding:6px 11px;font-size:13px;min-height:36px}#note{padding-top:10px}
+main{padding:0 0 60px}.intro{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:23px 0 16px}h1{font-size:28px;letter-spacing:-.05em}.intro b{color:var(--need)}
+select,input{border:1px solid var(--edge);border-radius:9px;background:var(--panel);font-size:14px;padding:9px 13px;min-height:42px;min-width:0}select{max-width:210px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{--c:var(--idle);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 20px;text-align:left;min-width:0}.stat:hover,.item:hover{background:var(--hover)}.stat[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--panel))}
+.tag{display:flex;align-items:center;gap:9px;font-weight:700}.tag i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}.num2{display:flex;align-items:baseline;gap:6px;margin-top:6px;color:var(--sub);font-size:14px}.num2 strong{font:700 30px/1.25 Arial;color:var(--c)}.num2 small{margin-left:auto;color:var(--c);font-size:13px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}.all{border:0;background:none;color:var(--sub);font-weight:700;padding:10px 0;border-bottom:3px solid transparent;white-space:nowrap}.all[aria-pressed=true]{color:var(--ok);border-color:var(--ok)}.find{position:relative;width:min(260px,58%)}.find svg{position:absolute;left:12px;top:12px;color:var(--sub)}.find input{width:100%;padding-left:38px}
+.group{margin-bottom:17px}.group>h2{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--c);margin-bottom:8px}.group>h2 span{font:600 12px Arial;color:var(--ink);background:var(--chip);border-radius:8px;padding:3px 7px}.group>h2:after{content:'';flex:1;height:1px;background:var(--line);margin-left:6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 183px 168px 112px;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 19px;margin-bottom:6px}.idline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--sub)}.no{font:700 13px/23px Arial;letter-spacing:.02em;white-space:nowrap;background:var(--chip);color:var(--chipink);border-radius:6px;padding:1px 8px}.name{font-size:15px;font-weight:700;color:var(--ink)}.name:hover{color:var(--ok)}.desc{margin-top:6px;font-size:13px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.chips a{border:1px solid var(--edge);background:var(--chip);color:var(--chipink);border-radius:6px;padding:5px 9px;font-size:12px;min-height:34px}.chips a:hover{border-color:var(--ok)}
+.status{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:13px;color:var(--sub);min-width:0}.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;border-radius:7px;padding:4px 8px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);white-space:nowrap}.badge svg{width:15px;height:15px}.who{color:var(--ink)}
+.prog{font-size:12px;color:var(--sub)}.prog div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 7px}.track{display:flex;height:5px;border-radius:6px;overflow:hidden;background:var(--edge);margin-top:6px}.track i{background:var(--ok)}.track em{background:var(--fix)}
+.act{display:grid;gap:3px;text-align:center}.go{display:flex;justify-content:center;align-items:center;gap:5px;border:1px solid var(--edge);border-radius:9px;font-size:13px;font-weight:700;min-height:38px;padding:6px}.go svg{width:15px}.go.first{background:var(--ok);border-color:var(--ok);color:var(--on)}.go:hover{filter:brightness(1.1)}.more{font-size:13px;color:var(--sub);padding:5px}.more:hover{text-decoration:underline}
+.empty{text-align:center;color:var(--sub);padding:36px 12px}.empty button{border:0;background:none;color:var(--ok);padding:10px}details{margin-top:24px}summary{cursor:pointer;color:var(--sub);padding:10px 0;font-weight:700}.gate{padding:60px 0;text-align:center}.gate button{margin-top:16px;border:0;border-radius:9px;background:var(--ok);color:var(--on);font-weight:700;padding:11px 20px}
+dialog{color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:18px;width:min(1040px,94%);max-width:none;max-height:94vh;max-height:94dvh;padding:0 24px;overflow:auto}dialog::backdrop{background:#070a10c9}.wtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border-bottom:1px solid var(--line);padding:14px 0 12px;font-weight:700}.wtop button{border:1px solid var(--edge);background:none;border-radius:8px;padding:6px 14px;min-height:38px;white-space:nowrap}
+.sum{background:var(--deep);border-radius:12px;padding:14px;margin-top:14px}.sum b{font-size:13px;color:var(--c)}.sum p{margin-top:6px;font-size:14px}.tabs{display:flex;gap:12px;border-bottom:1px solid var(--line);margin:8px 0 13px}.tabs a{color:var(--sub);font-weight:700;font-size:14px;padding:12px 5px;border-bottom:2px solid transparent}.tabs a[aria-current=true]{color:var(--ok);border-color:var(--ok)}
+.toc{margin:0 0 12px}.toc a{font:600 13px/22px Arial;min-width:34px;text-align:center}.toc a[aria-current=true]{background:var(--ok);border-color:var(--ok);color:var(--on)}.paper{border:1px solid var(--line);background:var(--deep);border-radius:10px;padding:16px;margin-bottom:16px}.paper h3{font-size:15px;margin:18px 0 6px}.paper h3:first-child,.paper .sub+h3{margin-top:4px}.text{white-space:pre-wrap;font-size:15px}.copy,.next{border:1px solid var(--edge);background:var(--panel);border-radius:8px;padding:8px 14px;min-height:40px;font-weight:700;font-size:13px;display:inline-block}.next{margin-top:4px}
 figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:auto}figure img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}figure.full img{width:auto;max-width:none;cursor:zoom-out}figcaption{padding:8px 12px;position:sticky;left:0}
-.tabs{display:flex;gap:8px;margin:14px 0;border-bottom:1px solid var(--line);padding-bottom:12px}.tabs button{flex:1}.tabs button[aria-selected=true]{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.toc button{padding:6px 12px}.links{display:flex;flex-direction:column}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.ans{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;background:var(--panel);padding:12px;margin:14px 0}.ans fieldset{border:0;padding:0;margin:0;min-width:0}.ans legend{padding:0;font-weight:700;margin-bottom:8px}.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{flex:1 1 120px;border:1px solid var(--edge);border-radius:8px;background:none;padding:9px 14px;min-height:44px}.pick button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--on);font-weight:700}.ans textarea{display:block;width:100%;min-height:88px;margin-top:8px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;font-size:16px}.ans .state{margin-top:8px}.ans .state:empty{display:none}.ans :disabled{cursor:default}
+#bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:var(--panel);border-top:1px solid var(--ok);padding:10px 0;margin-top:14px}#bar button,#bar a{background:var(--ok);color:var(--on);font-weight:700;border:0;border-radius:8px;padding:9px 16px;min-height:42px}#bar button:disabled{opacity:.45;cursor:default}#bar .bad{flex-basis:100%}
+@media(max-width:980px){.item{grid-template-columns:minmax(0,1fr) 140px 128px 100px;gap:10px;padding:14px}.stat{padding:11px}}
+@media(max-width:760px){header>div,main,#note{width:calc(100% - 32px)}header>div{min-height:56px}.brand{font-size:16px;gap:8px}.brand svg{width:24px;height:24px}h1{font-size:21px}.intro{margin:18px 0 13px;align-items:flex-start}.intro .sub{margin-top:6px;font-size:12px}select{max-width:42%;font-size:12px;padding:7px}
+.stats{gap:6px}.stat{padding:10px 2px;text-align:center;border-radius:11px}.tag{justify-content:center;font-size:12px}.tag i,.num2>span,.num2 small{display:none}.num2{justify-content:center;margin:0}.num2 strong{font-size:24px}.all{font-size:13px}.find input{font-size:16px}
+.item{grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;margin-bottom:9px;position:relative}.info{grid-column:1/-1}.idline{padding-right:86px;min-height:25px}.name{flex-basis:calc(100% + 86px);margin-right:-86px;margin-top:4px}.status{display:contents}.status .badge{position:absolute;right:13px;top:13px;font-size:12px}.status>span:not(.badge){grid-column:1/-1;font-size:12px}.status .same{display:none}.who{background:var(--chip);border-radius:6px;padding:4px 9px}.act{min-width:96px;grid-column:2}
+dialog{padding:0 14px;width:calc(100% - 20px);max-height:96vh;max-height:96dvh}.wtop{font-size:14px}.tabs{gap:5px}.tabs a{font-size:13px;padding:11px 5px}.paper{padding:12px}}
+@media(max-width:360px){.idline{font-size:11px}.no{font-size:12px}}
 </style>
 </head>
-<body><div class="wrap">
-<header><h1>통합 개발 허브</h1><span class="sub" id="at"></span></header>
-<div id="actions"></div><p class="sub" id="note" role="status"></p>
+<body>
+<header><div><span class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="3"/><rect class="b" x="17" y="1" width="12" height="8" rx="3"/><rect class="b" x="1" y="17" width="12" height="12" rx="3"/><rect x="17" y="13" width="12" height="16" rx="3"/></svg>통합 개발 허브</span><div class="right"><span class="sub" id="at"></span><div id="actions"></div></div></div></header>
+<p class="sub" id="note" role="status"></p>
 <main id="main"></main>
+<dialog id="win"></dialog>
 <noscript>이 화면을 보려면 JavaScript가 필요합니다. NOW.md에서도 같은 내용을 볼 수 있습니다.</noscript>
-</div>
 <script>
-let hub = /*HUB_DATA*/null, docs = [];
+let hub = /*HUB_DATA*/null;
 const $ = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const when = (s) => { const d = new Date(s); return isNaN(d) ? s : d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
 const hours = (s) => (Date.now() - new Date(s)) / 36e5;
 const name = (id) => (hub.projects.find((x) => x.meta.id === id) || { meta: { name: id } }).meta.name;
 const main = document.getElementById('main');
-let q = '', project = '', tab = '', tabOf = ''; const TO_AGENT = '전달: ';
+let q = '', project = ''; const TO_AGENT = '전달: ';
 async function copy(t, b) {
   try { await navigator.clipboard.writeText(t); } catch { const x = $('textarea', { value: t }); document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); }
   b.textContent = '복사했습니다'; setTimeout(() => { b.textContent = '메시지 복사'; }, 2000);
@@ -67,95 +74,210 @@ function text(s) { // 그림 줄만 그림으로 바꾸고 나머지는 글자 �
   }
   flush(); return out;
 }
-const plansOf = (d) => docs.filter((x) => x.file.startsWith('plans/') && x.meta.task === d.meta.id);
-const unseen = (d) => (d.file.startsWith('plans/') ? [d] : plansOf(d)).filter((x) => x.meta.review === '확인대기'); // 사용자의 화면 확인을 기다리는 기획서
-const linked = (d) => d.file.startsWith('plans/') && hub.tasks.some((x) => x.meta.id === d.meta.task); // 작업 카드 안에서 보인다
-function card(d) {
-  const m = d.meta, task = d.file.startsWith('tasks/'), plan = d.file.startsWith('plans/');
-  const sub = $('span', { className: 'sub' }, `${m.id} · ${name(m.project)} · ${when(m.updated)}`);
-  const mine = task ? plansOf(d) : [], ask = unseen(d), b = $('b', { textContent: m.title });
-  const c = $(mine.length ? 'div' : 'a', { className: 'card' + (mine.length ? ' multi' : '') + (ask.length || ['승인대기', '완료확인'].includes(m.status) ? ' wait' : '') }, mine.length ? $('a', { href: '#' + m.id }, b) : b, sub);
-  if (!mine.length) c.href = '#' + m.id;
-  if (m.owner) c.append($('div', { className: 'sub' }, '담당 ' + m.owner));
-  if (m.status === '진행' && hours(m.updated) > 2) c.append($('div', { className: 'old' }, `${Math.floor(hours(m.updated))}시간 동안 기록 없음`));
-  if (ask.length) c.append($('p', { textContent: `화면 확인 필요: ${ask.map((x) => x.meta.id).join(', ')}의 화면을 보고 맞는지, 고칠 점이 있는지 AI에게 알려 주세요.` }));
-  if (!ask.length || m.status === '완료확인') c.append($('p', { textContent: plan ? Object.keys(d.sections).filter((k) => !k.startsWith(TO_AGENT)).join(' · ') : m.status === '완료확인' ? '완료 확인 요청: ' + d.sections['현재 상태'] : task ? '다음: ' + d.sections['다음 행동'] : d.sections[m.status === '승인대기' ? '결정할 내용' : '결정'] }));
-  if (mine.length) c.append($('div', { className: 'go' }, ...mine.map((x) => $('a', { className: 'main', href: '#' + x.meta.id, textContent: mine.length > 1 ? '기획서 ' + x.meta.id : '기획서 보기' })), $('a', { href: '#' + m.id, textContent: '작업 기록' })));
-  return c;
+// ---------- 답변: 폰 화면에서만 저장할 수 있다. PC 파일에서는 그 화면으로 가는 단추를 보인다 ----------
+const SITE = 'https://kmgp-office.github.io/development-hub/';
+let canAnswer = false, send = null, leaving = false, paint = () => {};
+const draft = {}, sent = {}, refused = {}; // 고르는 중인 답 / 저장했고 PC 기록을 기다리는 답 / 기록되지 않은 이유
+const askOf = (id) => (hub.ask || {})[id];
+const keysOf = (id) => Object.keys((askOf(id) || { sigs: {} }).sigs);
+const waitingFor = (id, k) => (sent[id] || []).filter((m) => m.items[k]).pop();
+const saved = (id, k) => { const m = waitingFor(id, k); return m ? { ...m.items[k], ref: m.ref, wait: true } : ((hub.said || {})[id] || {})[k]; };
+const pick = (id, k) => (draft[id] || {})[k] || saved(id, k) || {};
+function received() { // PC가 처리한 답을 대기에서 빼고, 기록하지 못한 이유를 남긴다
+  for (const id in sent) sent[id] = sent[id].filter((m) => { const r = (hub.receipts || []).find((x) => x.ref === m.ref); if (!r) return true; for (const k of Object.keys(m.items)) { const why = r.results[k] === undefined ? Object.values(r.results).find(Boolean) : r.results[k]; if (why) (refused[id] ||= {})[k] = why; } return false; });
 }
-function home() {
-  const box = $('div');
-  const draw = () => {
-    const f = docs.filter((d) => (!project || d.meta.project === project) && (!q || JSON.stringify([d, ...plansOf(d)].map((x) => [x.meta, x.sections])).toLowerCase().includes(q.toLowerCase())))
-      .sort((a, b) => b.meta.updated.localeCompare(a.meta.updated));
-    const top = (d) => ['승인대기', '완료확인'].includes(d.meta.status) || (unseen(d).length > 0 && !linked(d));
-    const group = (title, st, empty) => { const r = f.filter(typeof st === 'function' ? st : (d) => st.includes(d.meta.status) && !top(d)); return r.length || empty ? [$('h2', { textContent: `${title} ${r.length}` }), r.length ? $('div', { className: 'list' }, ...r.map(card)) : $('p', { className: 'empty', textContent: q || project ? '조건에 맞는 항목이 없습니다.' : empty })] : []; };
-    box.replaceChildren(...group('내 결정이 필요한 일', top, '지금 결정할 일이 없습니다.'), ...group('진행 중', ['진행'], '진행 중인 작업이 없습니다. PC에서 AI에게 새 작업을 요청하면 여기에 나타납니다.'),
-      ...group('작업 시작 전 기획서', (d) => d.file.startsWith('plans/') && !linked(d) && !top(d)),
-      ...group('대기 중인 작업', ['대기']), ...group('보류', ['보류']), ...group('확정·반려한 결정', ['확정', '반려']), ...group('완료', ['완료']));
+function answer(id, k) { // 답 상자. 사용자가 본 내용의 표시(sig)를 함께 보내 그사이 바뀐 내용에는 기록되지 않게 한다
+  const ask = askOf(id), sig = ask.sigs[k], one = k === '답변';
+  const f = $('fieldset', {}, $('legend', { textContent: ask.q })), ta = $('textarea', { maxLength: 2000 }), st = $('p', { className: 'state sub' }), bad = $('p', { className: 'state bad' }), box = $('div', { className: 'ans' }, f);
+  const set = (x) => { const old = pick(id, k), s = saved(id, k); (draft[id] ||= {})[k] = { v: old.v, text: old.text || '', ...x, sig, seen: (s && s.ref) || '' }; if (refused[id]) delete refused[id][k]; paint(); };
+  const btns = ask.choices.map((v) => $('button', { type: 'button', textContent: v, onclick: () => { set({ v }); if (ask.must.includes(v)) ta.focus(); } }));
+  ta.oninput = () => set({ text: ta.value });
+  f.append($('div', { className: 'pick' }, ...btns), ta, st, bad); bad.setAttribute('role', 'alert');
+  box.paint = () => {
+    const x = pick(id, k), un = (draft[id] || {})[k], s = saved(id, k), lock = !canAnswer || (one && s && s.wait);
+    for (const b of btns) { b.setAttribute('aria-pressed', String(b.textContent === x.v)); b.disabled = Boolean(lock); }
+    ta.hidden = !x.v || (!canAnswer && !x.text); ta.readOnly = Boolean(lock); if (ta.value !== (x.text || '')) ta.value = x.text || '';
+    ta.placeholder = ask.must.includes(x.v) ? '무엇을 어떻게 바꿀지 적어 주세요 (필수). 환자 정보는 적지 마세요' : '남길 의견 (선택)'; ta.setAttribute('aria-label', ta.placeholder);
+    st.textContent = un ? '아직 저장하지 않았습니다' : !s ? '' : s.wait ? '저장했습니다. PC가 허브에 기록하기를 기다리는 중입니다' : '허브에 기록했습니다 · ' + when(s.at);
+    bad.textContent = (refused[id] || {})[k] ? '기록하지 못했습니다: ' + refused[id][k] : '';
   };
-  const s = $('input', { type: 'search', placeholder: '제목, 내용, 번호 검색', value: q, oninput: () => { q = s.value.trim(); draw(); } }); s.setAttribute('aria-label', '검색');
-  const sel = $('select', { onchange: () => { project = sel.value; draw(); } }, $('option', { value: '', textContent: '모든 프로젝트' }), ...hub.projects.map((x) => $('option', { value: x.meta.id, textContent: x.meta.name }))); sel.value = project; sel.setAttribute('aria-label', '프로젝트');
-  main.replaceChildren($('div', { className: 'tools' }, s, sel), box); draw();
+  return box;
 }
-const link = (d) => $('a', { className: 'back', href: '#' + d.meta.id, textContent: (d.file.startsWith('plans/') ? '기획서 ' : '작업 ') + d.meta.id + ' ' + d.meta.title });
-function detail(d) {
-  const m = d.meta, plan = d.file.startsWith('plans/');
-  const a = $('article', {}, $('span', { className: 'sub' }, `${m.id} · ${name(m.project)} · ${plan ? '기획서' + (m.review ? ' · ' + ({ 확인대기: '사용자 확인 대기', 확인: '사용자 확인함', 수정요청: '수정 요청함' }[m.review] || m.review) : '') : m.status}${m.owner ? ' · 담당 ' + m.owner : ''} · ${when(m.updated)}`), $('h2', { textContent: m.title, style: 'margin-top:4px' }), $('div', { className: 'links' }, ...docs.filter((x) => plan ? x.meta.id === m.task : x.file.startsWith('plans/') && x.meta.task === m.id).map(link)));
-  if (tabOf !== m.id) { tab = ''; tabOf = m.id; }
-  if (plan) a.append($('div', { className: 'tabs', role: 'tablist' }, ...[['', '화면 확인'], ['agent', '에이전트 전달']].map(([v, label]) => { const b = $('button', { textContent: label, role: 'tab', onclick: () => { tab = v; detail(d); } }); b.setAttribute('aria-selected', String(tab === v)); return b; })));
-  const shown = Object.keys(d.sections).filter((k) => d.sections[k] && (!plan || k.startsWith(TO_AGENT) === (tab === 'agent')));
-  if (plan && tab === 'agent') a.append($('button', { textContent: '메시지 복사', onclick: (e) => copy(`[기획서 ${m.id}] ${m.title}\n\n` + shown.map((k) => `## ${k.slice(TO_AGENT.length)}\n\n${d.sections[k]}`).join('\n\n'), e.target) }));
-  const heads = [], toc = $('nav', { className: 'toc' }); if (plan && tab !== 'agent') a.append(toc);
-  const order = plan ? [] : ['결정할 내용', '결정', '현재 상태', '다음 행동', '목표', '완료 기준', '제외 범위', '검증', '저장소 상태'];
-  for (const k of [...order.filter((k) => d.sections[k]), ...shown.filter((k) => !order.includes(k))]) { const h = $('h3', { textContent: plan && tab === 'agent' ? k.slice(TO_AGENT.length) : k }); heads.push(h); a.append(h, ...text(d.sections[k])); }
-  if (plan) toc.append(...heads.map((h) => $('button', { textContent: h.textContent, onclick: () => h.scrollIntoView() })));
-  if (m.approval) a.append($('h3', { textContent: plan ? '사용자 확인 결과' : '승인 근거' }), $('p', { className: 'text', textContent: m.approval }));
-  main.replaceChildren($('a', { className: 'back', href: '#', textContent: '← 목록' }), a);
+function bar(id, a) {
+  const plan = id[0] === 'P', ask = askOf(id), keys = keysOf(id), info = $('span'), el = $('div', { id: 'bar' }, info);
+  const count = () => `${keys.length}개 중 ${keys.filter((k) => pick(id, k).v).length}개 답변`;
+  const boxes = () => { for (const x of a.querySelectorAll('.ans')) x.paint(); for (const b of a.querySelectorAll('.toc a[data-k]')) { const v = pick(id, b.dataset.k).v; b.textContent = b.dataset.t + (v ? (ask.must.includes(v) ? ' ✎' : ' ✓') : ''); } };
+  if (!canAnswer) { paint = () => { boxes(); info.textContent = plan ? count() : '답변을 기다리는 중'; }; if (SITE) el.append($('a', { href: SITE + location.hash, target: '_blank', rel: 'noopener', textContent: '답변하기' })); return el; }
+  const bad = $('span', { className: 'bad' }), b = $('button', { type: 'button', textContent: '답변 저장' }); el.append(b, bad); bad.setAttribute('role', 'alert'); let going = false;
+  paint = () => { boxes(); const n = Object.keys(draft[id] || {}).length; info.textContent = (plan ? count() : pick(id, '답변').v ? '답변을 골랐습니다' : '답변을 골라 주세요') + (n ? ` · 저장 전 ${n}개` : ''); b.disabled = !n || going; b.textContent = going ? '저장하는 중…' : '답변 저장'; };
+  b.onclick = async () => {
+    const items = { ...draft[id] }, miss = Object.keys(items).filter((k) => ask.must.includes(items[k].v) && !items[k].text.trim());
+    if (miss.length) { bad.textContent = (plan ? miss.join(', ') + ': ' : '') + '바꿀 내용을 적어 주세요.'; return; }
+    const same = JSON.stringify(items), m = bar.last && bar.last.id === id && bar.last.same === same ? bar.last.m : { v: 1, ref: [...crypto.getRandomValues(new Uint8Array(20))].map((x) => String.fromCharCode(97 + x % 26)).join(''), doc: id, at: new Date().toISOString(), items };
+    bar.last = { id, same, m }; // 응답을 못 받아 다시 눌러도 같은 답변으로 보낸다
+    going = true; bad.textContent = ''; paint();
+    try { await send(m); (sent[id] ||= []).push(m); for (const k in items) if (draft[id][k] === items[k]) delete draft[id][k]; else draft[id][k].seen = m.ref; bar.last = null; } catch (e) { bad.textContent = e.message; }
+    going = false; paint();
+  };
+  return el;
 }
-const route = () => { const d = docs.find((x) => '#' + x.meta.id === location.hash); d ? detail(d) : home(); };
+addEventListener('beforeunload', (e) => { if (!leaving && Object.values(draft).some((x) => Object.keys(x).length)) e.preventDefault(); });
+// ---------- 목록: 작업 하나 = 한 줄. 화면에는 PN 번호 하나만 쓰고, 문서의 T·P 번호는 안에서만 쓴다 ----------
+const PATHS = { need: 'M12 3L2 21h20L12 3M12 10v4m0 3v.5', run: 'M4 12a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 12a8 8 0 0 1-14 5l-2-2m0 5v-5h5', idle: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2', ok: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6', go: 'M9 6l6 6-6 6', find: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6' };
+const icon = (n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), l = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); l.setAttribute('d', PATHS[n]); s.append(l); return s; };
+const GROUPS = [['need', '결정필요'], ['run', '진행중'], ['idle', '대기중'], ['ok', '완료']];
+const colored = (e, g) => { e.style.setProperty('--c', `var(--${g})`); return e; };
+const secNo = (k) => { const m = /^(\d+)\. /.exec(k || ''); return m ? m[1].padStart(2, '0') : ''; }, secName = (k) => k.replace(/^\d+\. /, ''); // 구획 "2. 제목" → 02, 제목
+const cut = (s) => (s || '').replace(/^#+ /gm, '').replace(/\s+/g, ' ').trim();
+const maybe = (on, ...x) => on ? x : [];
+function entries() {
+  const pending = hub.decisions.filter((d) => d.meta.status === '승인대기'), plans = [...(hub.plans || [])];
+  const rows = hub.tasks.map((t) => { const i = plans.findIndex((x) => x.meta.task === t.meta.id); return entry(t, i < 0 ? null : plans.splice(i, 1)[0], pending.filter((d) => d.meta.task === t.meta.id)); });
+  const alone = plans.map((d) => entry(null, d, [])); // 작업이 없거나 한 작업의 두 번째인 기획서: 번호 없이 제목으로
+  return [...rows, ...alone, ...pending.filter((d) => !hub.tasks.some((t) => t.meta.id === d.meta.task)).map(decision)].sort((a, b) => b.at.localeCompare(a.at));
+}
+const decision = (d) => { const wait = d.meta.status === '승인대기'; return { d, id: d.meta.id, title: d.meta.title, project: d.meta.project, at: d.meta.updated, g: wait ? 'need' : 'ok', keys: [], left: [], fix: [], asks: [], why: '내 결정 필요', who: '', desc: wait ? '아래 내용을 보고 결정해 주세요.' : '이미 정한 내용입니다.', wait: (sent[d.meta.id] || []).length }; };
+function entry(task, plan, asks) {
+  const m = (task || plan).meta, st = task ? m.status : '', pk = plan && plan.meta.id, tk = task && m.id;
+  const keys = plan ? keysOf(pk) : [], left = keys.filter((k) => !saved(pk, k)), fix = keys.filter((k) => (saved(pk, k) || {}).v === askOf(pk).must[0]);
+  const g = st === '완료' ? 'ok' : st === '완료확인' || left.length || asks.length ? 'need' : st === '진행' ? 'run' : 'idle';
+  const why = g === 'ok' ? '작업 완료' : g === 'need' ? [st === '완료확인' && '완료 확인 필요', asks.length && `결정할 내용 ${asks.length}건`, left.length && '내 검토 필요'].filter(Boolean).join(' · ') : g === 'idle' ? (!task ? '작업 등록 전' : st === '보류' ? '보류' : fix.length ? '수정 반영 전' : '담당 배정 전') : '';
+  const desc = st === '완료확인' ? '완료 확인 요청: ' + cut(task.sections['현재 상태']) : g === 'need' && left.length ? '확인할 화면: ' + left.map((k) => [secNo(k), secName(k)].filter(Boolean).join(' ')).join(', ') : task ? cut(task.sections['목표']) : '';
+  return { task, plan, pk, tk, id: task ? 'PN-' + tk.replace(/^\D+/, '') : pk, title: (plan || task).meta.title, project: m.project, at: [m.updated, plan ? plan.meta.updated : ''].sort().pop(), g, keys, left, fix, asks, why, desc,
+    who: st === '진행' ? worker(m) : '', quiet: st === '진행' && hours(m.updated) > 2 ? `${Math.floor(hours(m.updated))}시간 동안 기록 없음` : '', wait: [pk, tk].some((k) => (sent[k] || []).length) };
+}
+const worker = (m) => `${m.owner.replace(/-[0-9a-f]{6}$/, '').split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} · ${m.model || '모델 미확인'}`; // 담당 키는 보이지 않는다
+const wanted = () => (/^pn-\d{4,}-(\d{2})$/i.exec(q) || [])[1] || '';
+function hit(x) { // 번호로 찾으면 그 번호만, 글로 찾으면 제목과 내용 전체에서 찾는다
+  if (!q) return true;
+  const m = /^(?:(pn|t|p)-)?0*(\d+)(?:-(\d{2}))?\s*번?$/i.exec(q);
+  if (m) { const key = { t: x.tk, p: x.pk }[(m[1] || '').toLowerCase()] || (/^[tp]$/i.test(m[1] || '') || !x.task ? '' : x.id); return Boolean(key) && +key.replace(/^\D+/, '') === +m[2] && (!m[3] || x.keys.some((k) => secNo(k) === m[3])); }
+  return JSON.stringify([x.id, name(x.project), x.who, ...[x.task, x.plan, x.d, ...x.asks].filter(Boolean).map((d) => [d.meta, d.sections])]).toLowerCase().includes(q.toLowerCase());
+}
+function rowOf(x) {
+  const label = GROUPS.find(([g]) => g === x.g)[1], total = x.keys.length, done = total - x.left.length, base = '#' + x.id, part = wanted() || secNo(x.left[0]);
+  const first = x.plan ? base + (part ? '-' + part : '') : base + (x.task ? '/progress' : ''), confirm = x.task && x.task.meta.status === '완료확인' && !x.left.length;
+  const chips = [...x.asks.map((d) => $('a', { href: '#' + d.meta.id, textContent: '결정: ' + d.meta.title })), ...(x.g === 'ok' ? [] : x.fix).map((k) => $('a', { href: base + (secNo(k) ? '-' + secNo(k) : ''), textContent: `수정요청 ${secNo(k)} ${secName(k)}` }))];
+  const info = $('div', { className: 'info' }, $('div', { className: 'idline' }, ...maybe(x.task, $('span', { className: 'no', textContent: x.id })), $('span', { textContent: name(x.project) }), $('a', { className: 'name', href: first, textContent: x.title })), $('p', { className: 'desc', textContent: x.desc }), ...maybe(chips.length, $('div', { className: 'chips' }, ...chips)));
+  const status = $('div', { className: 'status' }, $('span', { className: 'badge' }, icon(x.g), label), ...maybe(x.why, $('span', { className: ['내 검토 필요', '작업 완료'].includes(x.why) ? 'same' : '', textContent: x.why })), ...maybe(x.who, $('span', { className: 'who', textContent: x.who })), ...maybe(x.quiet, $('span', { className: 'bad', textContent: x.quiet })), ...maybe(x.wait, $('span', { textContent: '저장한 답변을 PC가 기록하기를 기다리는 중' })));
+  const good = $('i'), red = $('em'), res = $('b', { textContent: x.left.length ? `미답변 ${x.left.length}개` : x.fix.length ? `수정요청 ${x.fix.length}개` : '전체 확인' });
+  good.style.width = (total ? (done - x.fix.length) / total * 100 : 0) + '%'; red.style.width = (total ? x.fix.length / total * 100 : 0) + '%'; res.style.color = `var(--${x.left.length ? 'need' : x.fix.length ? 'fix' : 'ok'})`;
+  const prog = $('div', { className: 'prog' }, ...(total ? [$('div', {}, $('span', { textContent: `답변 ${done} / ${total}` }), res), $('div', { className: 'track' }, good, red)] : [$('div', { textContent: x.task ? '기획서 없음' : '' })]));
+  const act = $('div', { className: 'act' }, $('a', { className: 'go' + (x.g === 'need' ? ' first' : ''), href: confirm ? base + '/progress' : first }, x.g === 'need' ? '검토하기' : x.plan ? '기획서 보기' : '진행 상황', icon('go')), ...maybe(x.plan && x.task, $('a', { className: 'more', href: base + '/progress', textContent: '진행 상황' })));
+  return colored($('div', { className: 'item' }, info, status, prog, act), x.g);
+}
+let sel = '';
+function home() {
+  const info = $('p', { className: 'sub' }), stats = $('div', { className: 'stats' }), list = $('div'), all = $('button', { type: 'button', className: 'all' });
+  const s = $('input', { type: 'search', placeholder: '번호·제목 검색', value: q, oninput: () => { q = s.value.trim(); draw(); } }); s.setAttribute('aria-label', '번호, 제목, 내용 검색');
+  const proj = $('select', { onchange: () => { project = proj.value; sel = ''; draw(); } }, $('option', { value: '', textContent: '모든 프로젝트' }), ...hub.projects.map((x) => $('option', { value: x.meta.id, textContent: x.meta.name }))); proj.value = project; proj.setAttribute('aria-label', '프로젝트');
+  const reset = (every) => { sel = ''; q = s.value = ''; if (every) project = proj.value = ''; draw(); }; all.onclick = () => reset();
+  const draw = () => {
+    const mine = entries().filter((x) => !project || x.project === project), of = (g) => mine.filter((x) => x.g === g), hold = of('idle').filter((x) => x.why === '보류').length;
+    info.replaceChildren(`전체 ${mine.length}건 중 `, $('b', { textContent: of('need').length + '건' }), '에 내 결정이 필요합니다.');
+    const notes = { need: `미답변 ${of('need').reduce((a, x) => a + x.left.length, 0)}개`, run: `담당 AI ${new Set(of('run').map((x) => x.who)).size}개`, idle: hold ? `보류 ${hold}건 포함` : '착수 대기', ok: '작업 완료' };
+    stats.replaceChildren(...GROUPS.map(([g, label]) => { const b = colored($('button', { type: 'button', className: 'stat', onclick: () => { sel = sel === g ? '' : g; draw(); } }, $('div', { className: 'tag' }, $('i', {}, icon(g)), label), $('div', { className: 'num2' }, $('strong', { textContent: of(g).length }), $('span', { textContent: '건' }), $('small', { textContent: notes[g] }))), g); b.setAttribute('aria-pressed', String(sel === g)); return b; }));
+    all.textContent = `전체 보기 (${mine.length})`; all.setAttribute('aria-pressed', String(!sel));
+    const seen = mine.filter((x) => (!sel || x.g === sel) && hit(x));
+    const old = sel ? [] : hub.decisions.filter((d) => d.meta.status !== '승인대기' && (!project || d.meta.project === project) && hit(decision(d)));
+    list.replaceChildren(...GROUPS.flatMap(([g, label]) => { const r = seen.filter((x) => x.g === g); return maybe(r.length, colored($('section', { className: 'group' }, $('h2', {}, label, $('span', { textContent: r.length })), ...r.map(rowOf)), g)); }),
+      ...maybe(!seen.length, $('div', { className: 'empty' }, '조건에 맞는 항목이 없습니다.', $('button', { type: 'button', textContent: '전체 보기', onclick: () => reset(true) }))),
+      ...maybe(old.length, $('details', { open: Boolean(q) }, $('summary', { textContent: `지난 결정 ${old.length}건` }), $('div', { className: 'chips' }, ...old.map((d) => $('a', { href: '#' + d.meta.id, textContent: `${d.meta.title} · ${d.meta.status}` }))))));
+  };
+  main.replaceChildren($('div', { className: 'intro' }, $('div', {}, $('h1', { textContent: '기획서 진행 현황' }), info), proj), stats, $('div', { className: 'tools' }, all, $('label', { className: 'find' }, icon('find'), s)), list); draw();
+}
+// ---------- 창: 한 번호의 시안, 진행 상황, 에이전트 전달을 함께 본다 ----------
+const win = document.getElementById('win'), at = {}; let shown = ''; // at: 번호마다 마지막에 본 세부 항목
+const leave = () => { history.pushState(null, '', location.pathname + location.search); route(); };
+win.addEventListener('cancel', (e) => { e.preventDefault(); leave(); });
+function openWin(x, no, tab) {
+  const ref = '#' + x.id, body = $('div', { className: 'paper' }), out = []; let askKey = '';
+  const add = (d, ks, label = (k) => k) => { for (const k of ks) body.append($('h3', { textContent: label(k) }), ...text(d.sections[k])); };
+  const basis = (d) => { if (d.meta.approval) body.append($('h3', { textContent: '승인 근거' }), $('p', { className: 'text', textContent: d.meta.approval })); };
+  out.push($('div', { className: 'wtop' }, $('span', { textContent: (x.task ? x.id + ' ' : '') + x.title }), $('button', { type: 'button', textContent: '닫기', onclick: leave })));
+  out.push(colored($('div', { className: 'sum' }, $('b', { textContent: [x.d ? x.d.meta.status : GROUPS.find(([g]) => g === x.g)[1], name(x.project), x.who].filter(Boolean).join(' · ') }), $('p', { textContent: x.desc }), ...maybe(x.asks.length, $('div', { className: 'chips' }, ...x.asks.map((d) => $('a', { href: '#' + d.meta.id, textContent: '결정: ' + d.meta.title }))))), x.g));
+  if (x.d) { askKey = x.id; add(x.d, ['결정할 내용']); if (askOf(askKey)) body.append(answer(askKey, '답변')); else add(x.d, ['결정']); basis(x.d); }
+  else {
+    if (!x.plan) tab = 'progress'; else if (!x.task && tab === 'progress') tab = '';
+    const keys = x.plan ? Object.keys(x.plan.sections).filter((k) => !k.startsWith(TO_AGENT) && x.plan.sections[k]) : [], nums = keys.filter(secNo), intro = keys.filter((k) => !secNo(k));
+    if (no) at[x.id] = no;
+    const now = at[x.id] === '00' && intro.length ? '' : nums.find((k) => secNo(k) === at[x.id]) || nums.find((k) => x.left.includes(k)) || nums[0] || '', mark = now ? '-' + secNo(now) : '';
+    out.push($('nav', { className: 'tabs' }, ...[['', '시안'], ['progress', '진행 상황'], ['agent', '에이전트 전달']].filter(([t]) => t === 'progress' ? x.task : x.plan).map(([t, l]) => { const a = $('a', { href: ref + (t ? '/' + t : mark || (nums.length ? '-00' : '')), textContent: l }); a.setAttribute('aria-current', String(t === tab)); return a; })));
+    if (tab === 'progress') {
+      const d = x.task, order = ['현재 상태', '다음 행동', '목표', '완료 기준', '제외 범위', '검증', '저장소 상태']; askKey = x.tk;
+      body.append($('p', { className: 'sub', textContent: `작업 ${d.meta.status} · 마지막 기록 ${when(d.meta.updated)}` })); if (askOf(askKey)) body.append(answer(askKey, '답변'));
+      add(d, [...order, ...Object.keys(d.sections).filter((k) => !order.includes(k))].filter((k) => d.sections[k])); basis(d);
+    } else if (tab === 'agent') {
+      const ks = Object.keys(x.plan.sections).filter((k) => k.startsWith(TO_AGENT) && x.plan.sections[k]), head = `${x.task ? `[${x.id}${mark}] ` : ''}${x.title}${now ? ' · ' + secName(now) : ''}`;
+      body.append($('h3', { textContent: head }), $('button', { type: 'button', className: 'copy', textContent: '메시지 복사', onclick: (e) => copy(`${head}\n\n` + ks.map((k) => `## ${k.slice(TO_AGENT.length)}\n\n${x.plan.sections[k]}`).join('\n\n'), e.target) })); add(x.plan, ks, (k) => k.slice(TO_AGENT.length));
+    } else {
+      askKey = x.pk;
+      if (nums.length) out.push($('nav', { className: 'chips toc' }, ...[...maybe(intro.length, ''), ...nums].map((k) => { const a = $('a', { href: ref + '-' + (secNo(k) || '00'), textContent: secNo(k) || '안내', title: k ? secName(k) : intro.join(', ') }); if (k) { a.dataset.k = k; a.dataset.t = secNo(k); a.setAttribute('aria-label', secNo(k) + ' ' + secName(k)); } a.setAttribute('aria-current', String(k === now)); return a; })));
+      body.append($('p', { className: 'sub', textContent: `확인 ${x.keys.length - x.left.length - x.fix.length}개 · 수정요청 ${x.fix.length}개 · 미답변 ${x.left.length}개` }));
+      add(x.plan, !nums.length ? keys : now ? [now] : intro, (k) => secNo(k) ? `${x.task ? x.id + '-' : ''}${secNo(k)} · ${secName(k)}` : k);
+      const box = nums.length ? now : '전체', next = nums[now ? nums.indexOf(now) + 1 : 0]; if (keysOf(askKey).includes(box)) body.append(answer(askKey, box));
+      if (next) body.append($('a', { className: 'next', href: ref + '-' + secNo(next), textContent: `다음 ${secNo(next)} ${secName(next)}` }));
+    }
+  }
+  win.replaceChildren(...out, body); paint = () => {}; if (askOf(askKey)) { win.append(bar(askKey, win)); paint(); }
+  win.setAttribute('aria-label', x.title); if (!win.open) win.showModal(); if (shown !== location.hash) win.scrollTop = 0; shown = location.hash;
+}
+function route() { // 주소: #PN-0001, #PN-0001-02, #PN-0001/progress, #PN-0001/agent, #D-0001. 이전 T·P 번호 주소도 연다
+  const m = /^#((PN|T|P|D)-\d{4,})(?:-(\d{2}))?(?:\/(progress|agent))?$/.exec(location.hash); let x;
+  if (m) { x = entries().find((e) => [e.id, e.tk, e.pk].includes(m[1])); const d = !x && hub.decisions.find((e) => e.meta.id === m[1]); if (d) x = decision(d); }
+  if (x) return openWin(x, m[3], m[4] || (m[2] === 'T' ? 'progress' : ''));
+  paint = () => {}; shown = ''; if (win.open) win.close(); home();
+}
 function start(data) {
-  const y = scrollY; hub = data; docs = [...hub.tasks, ...hub.decisions, ...(hub.plans || [])];
-  document.getElementById('at').textContent = '갱신 ' + when(hub.at);
-  route(); scrollTo(0, y);
+  const y = scrollY, top = win.scrollTop, typing = hub && document.activeElement && document.activeElement.tagName === 'TEXTAREA'; hub = data; received();
+  document.getElementById('at').textContent = when(hub.at) + ' 갱신';
+  if (typing) { paint(); return; } // 글을 쓰는 중에는 화면을 다시 그리지 않는다
+  home(); route(); scrollTo(0, y); win.scrollTop = top;
 }
-addEventListener('hashchange', () => { if (hub) { route(); scrollTo(0, 0); } });
+addEventListener('hashchange', () => { if (hub) route(); });
 // 스마트폰 화면의 로그인·읽기 부분. hub.cjs build가 mobile/index.html 안에 넣는다. Node에서 실행하는 파일이 아니다.
-// 페이지에는 허브 내용이 없다. 로그인한 사람의 구글 드라이브에서 hub-data.json과 기획서 그림만 읽는다(쓰기 요청 없음).
+// 페이지에는 허브 내용이 없다. 로그인한 사람의 구글 드라이브에서 hub-data.json과 기획서 그림을 읽는다.
+// 쓰기는 답변 전용 폴더에 새 파일을 만드는 것뿐이다. 허브 문서는 바꾸지 않고, PC가 답변을 검사해 허브에 기록한다.
 const CLIENT = '410790994085-lrdiv5c9ri364bff9sgs69q7shjl11s8.apps.googleusercontent.com', SCOPE = 'https://www.googleapis.com/auth/drive.file', KEY = 'hub.session', STATE = 'hub.state';
 const API = 'https://www.googleapis.com/drive/v3/files';
 const here = location.origin + location.pathname;
 const session = () => { try { const s = JSON.parse(sessionStorage.getItem(KEY)); return s && s.until > Date.now() ? s : null; } catch { return null; } };
 function gate(message) {
+  if (win.open) win.close();
   document.getElementById('at').textContent = '';
   main.replaceChildren($('section', { className: 'gate' }, $('p', { textContent: message || '백업에 사용하는 구글 계정으로 로그인하세요.' }), $('button', { textContent: 'Google로 로그인', onclick: login })));
 }
+const DRAFT = 'hub.draft', SENSITIVE = [['주민·외국인등록번호 형식', /(?<!\d)\d{6}-?[1-8]\d{6}(?!\d)/], ['전화번호 형식', /(?<!\d)(?:\+82[- ]?|0)1[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/], ['이메일 주소', /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/i], ['개인 키', /-----BEGIN [A-Z ]*PRIVATE KEY-----/], ['API 키·토큰 형식', /\b(?:AKIA[0-9A-Z]{16}|gh[pousr]_\w{20,}|github_pat_\w{20,}|sk-[\w-]{16,}|xox[abprs]-[\w-]{10,}|AIza[\w-]{30,}|eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]+)/], ['접속 문자열의 계정정보', /\b[a-z][a-z0-9+]*:\/\/[^\s/:@]+:[^\s/@]+@/i], ['비밀번호·비밀값', /(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|비밀번호|암호)["'`]?\s*[:=]\s*["'`]?[^\s"'`<>{}()]{4,}/i], ['공인 IP 주소', /(?<![\d.])(?!(?:10|127|0|255)\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\d.])/]];
 function login() {
+  leaving = true; sessionStorage.setItem(DRAFT, JSON.stringify(draft)); // 로그인하고 돌아와도 고르던 답을 잃지 않는다
   const state = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
   sessionStorage.setItem(STATE, JSON.stringify({ state, hash: location.hash }));
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: CLIENT, redirect_uri: here, response_type: 'token', scope: SCOPE, state }));
 }
-function logout() { sessionStorage.removeItem(KEY); for (const u of pictures.values()) URL.revokeObjectURL(u); pictures.clear(); hub = null; docs = []; history.replaceState(null, '', here); gate('로그아웃했습니다.'); }
+function logout() {
+  if (Object.values(draft).some((x) => Object.keys(x).length) && !confirm('저장하지 않은 답이 있습니다. 로그아웃하면 사라집니다.')) return;
+  for (const o of [draft, sent, refused]) for (const k in o) delete o[k];
+  sessionStorage.removeItem(DRAFT); sessionStorage.removeItem(KEY); for (const u of pictures.values()) URL.revokeObjectURL(u); pictures.clear(); hub = null; history.replaceState(null, '', here); gate('로그아웃했습니다.'); }
 function returned() { // 구글에서 돌아왔을 때: 주소의 승인값을 바로 지우고, 내가 시작한 로그인인지 확인한다
   const r = new URLSearchParams(location.hash.slice(1));
   if (!r.has('state')) return '';
   let saved = {}; try { saved = JSON.parse(sessionStorage.getItem(STATE)) || {}; } catch { /* 없음 */ }
   sessionStorage.removeItem(STATE);
-  history.replaceState(null, '', here + (/^#[TDP]-\d+$/.test(saved.hash) ? saved.hash : ''));
+  history.replaceState(null, '', here + (/^#(PN|T|D|P)-\d+(-\d{2})?(\/(progress|agent))?$/.test(saved.hash) ? saved.hash : ''));
   if (!saved.state || saved.state !== r.get('state')) return '로그인 확인값이 맞지 않습니다. 다시 로그인하세요.';
   if (r.has('error')) return r.get('error') === 'access_denied' ? '로그인을 취소했거나 권한을 허용하지 않았습니다.' : '로그인하지 못했습니다. (' + r.get('error').slice(0, 40) + ')';
   if (!(r.get('scope') || '').split(' ').includes(SCOPE)) return '드라이브 파일 권한을 허용해야 볼 수 있습니다.';
   sessionStorage.setItem(KEY, JSON.stringify({ bearer: r.get('access_token'), until: Date.now() + (Number(r.get('expires_in')) - 60) * 1000 }));
   return '';
 }
-async function get(url, kind = 'json') {
+async function get(url, kind = 'json', post) {
   const s = session(); if (!s) throw new Error('login');
-  const r = await fetch(url, { headers: { Authorization: 'Bearer ' + s.bearer }, cache: 'no-store' });
+  const r = await fetch(url, { cache: 'no-store', ...post, headers: { Authorization: 'Bearer ' + s.bearer, ...(post ? post.headers : {}) } });
   if (r.status === 401) { sessionStorage.removeItem(KEY); throw new Error('login'); }
   if (!r.ok) throw new Error('드라이브 응답 오류 ' + r.status);
   return r[kind]();
 }
-const search = async (file) => (await get(API + '?' + new URLSearchParams({ q: `name = '${file}' and trashed = false`, orderBy: 'modifiedTime desc', pageSize: '1', fields: 'files(id)' }))).files;
+const search = async (file, more = '') => (await get(API + '?' + new URLSearchParams({ q: `name = '${file}' and trashed = false${more}`, orderBy: 'modifiedTime desc', pageSize: '1', fields: 'files(id)' }))).files;
 const pictures = new Map(); let line = Promise.resolve();
 picture = (img, file) => { // 한 장씩 차례로 받고, 내용이 같으면 다시 받지 않는다
   const key = file + hub.images[file][2];
@@ -171,6 +293,24 @@ picture = (img, file) => { // 한 장씩 차례로 받고, 내용이 같으면 �
   };
   line = line.then(load);
 };
+let folder = '', sentAt = 0;
+const inbox = async () => folder ||= ((await search('Development_Hub_Answers', " and mimeType = 'application/vnd.google-apps.folder'"))[0] || {}).id || '';
+canAnswer = true;
+send = async (m) => { // 답변 하나 = 새 파일 하나. 같은 답을 다시 보내도 PC는 한 번만 기록한다
+  for (const x of Object.values(m.items)) for (const line of x.text.split('\n')) { const hit = SENSITIVE.find(([, re]) => re.test(line)); if (hit) throw new Error(hit[0] + '(으)로 보이는 내용이 있어 저장하지 않았습니다. 그 부분을 지워 주세요.'); }
+  try {
+    const to = await inbox(); if (!to) throw new Error('PC가 아직 답변 받을 준비를 하지 않았습니다. PC가 켜져 있는지 확인하세요.');
+    const edge = 'hub' + m.ref, part = (type, o) => '--' + edge + '\r\nContent-Type: ' + type + '; charset=UTF-8\r\n\r\n' + JSON.stringify(o) + '\r\n';
+    await get('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', 'json', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + edge }, body: part('application/json', { name: 'answer-' + m.ref + '.json', parents: [to], mimeType: 'application/json' }) + part('application/json', m) + '--' + edge + '--' });
+    sentAt = Date.now();
+  } catch (e) { throw new Error(e.message === 'login' ? '로그인 시간이 끝났습니다. 창을 닫고 위쪽 "새로 고침"을 눌러 다시 로그인한 뒤 저장하세요. 고른 답은 남아 있습니다.' : e.message === 'Failed to fetch' ? '인터넷 연결을 확인하고 다시 저장하세요. 고른 답은 남아 있습니다.' : e.message); }
+};
+async function waiting(data) { // 다른 화면에서 저장했고 PC가 아직 기록하지 않은 답
+  const to = await inbox(); if (!to) return;
+  const known = new Set([...(data.receipts || []).map((r) => r.ref), ...Object.values(sent).flat().map((m) => m.ref)]);
+  const { files } = await get(API + '?' + new URLSearchParams({ q: `'${to}' in parents and trashed = false`, orderBy: 'createdTime', pageSize: '50', fields: 'files(id,name)' }));
+  for (const f of files) { const m = /^answer-([a-z]{20})\.json$/.exec(f.name); if (!m || known.has(m[1])) continue; known.add(m[1]); try { const a = await get(API + '/' + encodeURIComponent(f.id) + '?alt=media'); if (a.items && a.doc) (sent[a.doc] ||= []).push(a); } catch (e) { if (e.message === 'login') throw e; } }
+}
 let busy = false, fileId = '';
 async function refresh() {
   if (busy) return; busy = true;
@@ -181,6 +321,7 @@ async function refresh() {
       fileId = found[0].id;
     }
     const data = await get(API + '/' + encodeURIComponent(fileId) + '?alt=media');
+    if (!hub) { try { Object.assign(draft, JSON.parse(sessionStorage.getItem(DRAFT))); } catch { /* 없음 */ } sessionStorage.removeItem(DRAFT); try { await waiting(data); } catch (e) { if (e.message === 'login') throw e; } }
     if (!hub || hub.at !== data.at) start(data);
     document.getElementById('note').textContent = '';
   } catch (e) {
@@ -195,6 +336,7 @@ const problem = returned();
 if (problem) gate(problem); else if (session()) { main.replaceChildren($('p', { className: 'empty', textContent: '불러오는 중…' })); refresh(); } else gate();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && hub) refresh(); });
 setInterval(() => { if (!document.hidden && hub) refresh(); }, 60000);
+setInterval(() => { if (!document.hidden && hub && Object.values(sent).flat().length && Date.now() - sentAt < 300000) refresh(); }, 8000); // 저장한 뒤에는 기록 결과를 자주 확인한다
 
 </script>
 </body>
