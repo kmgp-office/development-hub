@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lj2XB+xeDkq4Rvwe6GTzsQaKN3ZKUqyBIVF7lIEBYN8='; style-src 'unsafe-inline'; connect-src https://www.googleapis.com; img-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W/FFzH9eHv3idHZ1qpUgUb31H1ZxufeGVwrSBnpwXp4='; style-src 'unsafe-inline'; connect-src https://www.googleapis.com; img-src blob:; base-uri 'none'; form-action 'none'">
 <title>통합 개발 허브</title>
 <style>
 :root{color-scheme:light dark;--bg:#f4f6fa;--top:#fff;--panel:#fff;--hover:#f3f6fb;--deep:#f0f3f8;--ink:#1a2434;--sub:#58667b;--line:#d5dce7;--edge:#b7c2d3;--chip:#e3ecf8;--chipink:#1f4a80;--on:#fff;--need:#9a5a00;--run:#1f5fb0;--idle:#5a6180;--ok:#0b7259;--fix:#b3303a}
@@ -32,7 +32,7 @@ select,input{border:1px solid var(--edge);border-radius:9px;background:var(--pan
 dialog{color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:18px;width:min(1040px,94%);max-width:none;max-height:94vh;max-height:94dvh;padding:0 24px;overflow:auto}dialog::backdrop{background:#070a10c9}.wtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border-bottom:1px solid var(--line);padding:14px 0 12px;font-weight:700}.wtop button{border:1px solid var(--edge);background:none;border-radius:8px;padding:6px 14px;min-height:38px;white-space:nowrap}
 .sum{background:var(--deep);border-radius:12px;padding:14px;margin-top:14px}.sum b{font-size:13px;color:var(--c)}.sum p{margin-top:6px;font-size:14px}.tabs{display:flex;gap:12px;border-bottom:1px solid var(--line);margin:8px 0 13px}.tabs a{color:var(--sub);font-weight:700;font-size:14px;padding:12px 5px;border-bottom:2px solid transparent}.tabs a[aria-current=true]{color:var(--ok);border-color:var(--ok)}
 .toc{margin:0 0 12px}.toc a{font:600 13px/22px Arial;min-width:34px;text-align:center}.toc a[aria-current=true]{background:var(--ok);border-color:var(--ok);color:var(--on)}.paper{border:1px solid var(--line);background:var(--deep);border-radius:10px;padding:16px;margin-bottom:16px}.paper h3{font-size:15px;margin:18px 0 6px}.paper h3:first-child,.paper .sub+h3{margin-top:4px}.text{white-space:pre-wrap;font-size:15px}.copy,.next{border:1px solid var(--edge);background:var(--panel);border-radius:8px;padding:8px 14px;min-height:40px;font-weight:700;font-size:13px;display:inline-block}.next{margin-top:4px}
-figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:auto}figure img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}figure.full img{width:auto;max-width:none;cursor:zoom-out}figure.phone:not(.full){width:var(--w)}@media(max-width:760px){figure.phone:not(.full){width:min(100%,320px)}}.phones{display:flex;flex-wrap:wrap;gap:0 16px;align-items:flex-start}.phones figure{max-width:100%}figcaption{padding:8px 12px;position:sticky;left:0;border-bottom:1px solid var(--line)}figcaption b{display:inline-block;border-radius:6px;padding:2px 9px;background:var(--idle);color:var(--bg)}figcaption b.new{background:var(--ok);color:var(--on)}
+.cmp{margin:12px 0;max-width:100%}.cmp figure{margin:0;border-top-left-radius:0;border-top-right-radius:0}.cmpbar{position:sticky;top:var(--wtop,64px);z-index:1;display:flex;align-items:flex-end;padding:7px 12px 0;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--chip)}.cmpbar button{position:relative;flex:0 1 210px;min-width:0;min-height:44px;display:flex;align-items:center;gap:8px;border:0;border-radius:10px 10px 0 0;background:none;color:var(--sub);font-weight:700;padding:6px 14px;font-size:14px;text-align:left}.cmpbar button i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--idle)}.cmpbar button.new i{background:var(--ok)}.cmpbar button:not([aria-selected=true]):hover{background:color-mix(in srgb,var(--deep) 45%,transparent)}.cmpbar button[aria-selected=false]+button[aria-selected=false]:after{content:'';position:absolute;left:0;top:13px;bottom:13px;width:1px;background:var(--edge)}.cmpbar button[aria-selected=true]{z-index:1;color:var(--ink);background:var(--deep)}.cmpbar button[aria-selected=true]:before,.cmpbar button[aria-selected=true]:after{content:'';position:absolute;bottom:0;width:10px;height:10px;background:radial-gradient(circle at 0 0,transparent 9.5px,var(--deep) 10px)}.cmpbar button[aria-selected=true]:before{right:100%}.cmpbar button[aria-selected=true]:after{left:100%;background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--deep) 10px)}.cmp figure{border-top:0}#bar{z-index:2}.cmpbar{flex-wrap:wrap}.cmpbar button{white-space:nowrap;min-width:max-content}.cmp.phone:not(:has(.full)) .cmpbar{padding:7px 6px 0}.cmp.phone:not(:has(.full)) .cmpbar button{gap:4px;padding:6px 5px;font-size:12px;flex:1 1 auto;justify-content:center}.cmp.phone:not(:has(.full)) .cmpbar button i{width:6px;height:6px}.cmp.phone:not(:has(.full)){width:var(--w);min-width:min(100%,230px)}figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:auto}figure img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}figure.full img{width:auto;max-width:none;cursor:zoom-out}figure.phone:not(.full){width:var(--w)}@media(max-width:760px){.cmpbar{padding:7px 9px 0}.cmpbar button{gap:5px;padding:6px 7px;font-size:13px;white-space:nowrap}.cmpbar button i{width:7px;height:7px}.cmp.phone:not(:has(.full)){width:min(100%,320px)}figure.phone:not(.full){width:min(100%,320px)}}.phones{display:flex;flex-wrap:wrap;gap:0 16px;align-items:flex-start}.phones>*{max-width:100%}figcaption{padding:8px 12px;position:sticky;left:0;border-bottom:1px solid var(--line)}figcaption b{display:inline-block;border-radius:6px;padding:2px 9px;background:var(--idle);color:var(--bg)}figcaption b.new{background:var(--ok);color:var(--on)}
 .ans{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;background:var(--panel);padding:12px;margin:14px 0}.ans fieldset{border:0;padding:0;margin:0;min-width:0}.ans legend{padding:0;font-weight:700;margin-bottom:8px}.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{flex:1 1 120px;border:1px solid var(--edge);border-radius:8px;background:none;padding:9px 14px;min-height:44px}.pick button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--on);font-weight:700}.ans textarea{display:block;width:100%;min-height:88px;margin-top:8px;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 12px;font-size:16px}.ans .state{margin-top:8px}.ans .state:empty{display:none}.ans :disabled{cursor:default}
 #bar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:var(--panel);border-top:1px solid var(--ok);padding:10px 0;margin-top:14px}#bar button,#bar a{background:var(--ok);color:var(--on);font-weight:700;border:0;border-radius:8px;padding:9px 16px;min-height:42px}#bar button:disabled{opacity:.45;cursor:default}#bar .bad{flex-basis:100%}
 @media(max-width:980px){.item{grid-template-columns:minmax(0,1fr) 140px 128px 100px;gap:10px;padding:14px}.stat{padding:11px}}
@@ -40,6 +40,7 @@ figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;overflow:aut
 .stats{gap:6px}.stat{padding:10px 2px;text-align:center;border-radius:11px}.tag{justify-content:center;font-size:12px}.tag i,.num2>span,.num2 small{display:none}.num2{justify-content:center;margin:0}.num2 strong{font-size:24px}.all{font-size:13px}.find input{font-size:16px}
 .item{grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;margin-bottom:9px;position:relative}.info{grid-column:1/-1}.idline{padding-right:86px;min-height:25px}.name{flex-basis:calc(100% + 86px);margin-right:-86px;margin-top:4px}.status{display:contents}.status .badge{position:absolute;right:13px;top:13px;font-size:12px}.status>span:not(.badge){grid-column:1/-1;font-size:12px}.status .same{display:none}.who{background:var(--chip);border-radius:6px;padding:4px 9px}.act{min-width:96px;grid-column:2}
 dialog{padding:0 14px;width:calc(100% - 20px);max-height:96vh;max-height:96dvh}.wtop{font-size:14px}.tabs{gap:5px}.tabs a{font-size:13px;padding:11px 5px}.paper{padding:12px}}
+.step{font-size:13px;color:var(--sub);margin:12px 0 6px}.step span{margin-left:6px;color:var(--ink)}.split{display:none}@media(max-width:760px){.split{display:block;text-align:right;font-size:13px;color:var(--sub);margin-top:8px}.split b{color:var(--ok)}}
 @media(max-width:360px){.idline{font-size:11px}.no{font-size:12px}}
 </style>
 </head>
@@ -64,7 +65,18 @@ async function copy(t, b) {
 let ahead = () => {}, picture = (img, file) => { img.src = '../plans/images/' + file; }; // 스마트폰 화면은 드라이브에서 읽도록 바꾼다
 const isPhone = (alt) => alt.includes('스마트폰');
 const realWidth = (alt, w) => isPhone(alt) ? (w > 500 ? w / 2 : w) : w > 1400 ? w / 1.5 : w; // 또렷하게 찍은 그림(스마트폰 2배, 데스크톱 1.5배)의 실제 화면 폭
-const label = (s) => { const m = /^(지금|현재|이전 시안|새 시안)(.*)$/.exec(s); return m ? [$('b', { className: m[1] === '새 시안' ? 'new' : 'was', textContent: m[1] }), m[2]] : [s]; }; // 그림 위의 이름표
+const isNew = (alt) => /^(새 시안|바뀐 모습)/.test(alt), isWas = (alt) => /^(지금|현재|이전 시안)/.test(alt);
+const label = (s) => { const m = /^(지금|현재|이전 시안|새 시안|바뀐 모습)(.*)$/.exec(s); return m ? [$('b', { className: isNew(m[1]) ? 'new' : 'was', textContent: m[1] }), m[2]] : [s]; }; // 그림 위의 이름표
+const lastTab = {}; // 묶음마다 마지막에 본 탭. 화면이 새로 그려져도 지킨다
+function compare(figs) { // 같은 자리에서 그림만 바뀐다. 처음에는 새 시안을 보인다
+  const names = figs.map((f) => label(f.alt)[0].textContent), count = (x) => names.filter((n) => n === x).length, key = figs.map((f) => f.querySelector('img').alt + f.dataset.file).join(), box = $('div', { className: 'cmp' + (isPhone(figs[0].alt) ? ' phone' : '') });
+  box.style.setProperty('--w', figs[0].style.getPropertyValue('--w'));
+  const show = (i, focus) => { figs.forEach((f, k) => { f.hidden = k !== i; f.classList.remove('full'); tabs[k].setAttribute('aria-selected', String(k === i)); tabs[k].tabIndex = k === i ? 0 : -1; }); lastTab[key] = i; if (focus) tabs[i].focus({ preventScroll: true }); };
+  const tabs = figs.map((f, i) => { const b = $('button', { type: 'button', className: isNew(f.alt) ? 'new' : '', textContent: names[i] + (count(names[i]) > 1 ? ' ' + names.slice(0, i + 1).filter((n) => n === names[i]).length : ''), onclick: () => show(i) }); b.prepend($('i')); b.setAttribute('role', 'tab'); return b; });
+  const bar = $('div', { className: 'cmpbar' }, ...tabs); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', '시안 비교');
+  bar.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const at = figs.findIndex((f) => !f.hidden); show((at + d + figs.length) % figs.length, true); };
+  figs.forEach((f) => f.classList.remove('phone')); box.append(bar, ...figs); show(lastTab[key] ?? figs.findIndex((f) => isNew(f.alt))); return box;
+}
 function text(s) { // 그림 줄만 그림으로 바꾸고 나머지는 글자 그대로 보인다
   const out = []; let buf = [];
   const flush = () => { const t = buf.join('\n').trim(); if (t) out.push($('p', { className: 'text', textContent: t.replace(/^### /gm, '■ ') })); buf = []; };
@@ -74,10 +86,23 @@ function text(s) { // 그림 줄만 그림으로 바꾸고 나머지는 글자 �
     if (!size) { buf.push(l); continue; }
     flush();
     const img = $('img', { alt: m[1], width: size[0], height: size[1] }), f = $('figure', { className: isPhone(m[1]) ? 'phone' : '' }, $('figcaption', { className: 'sub' }, ...label(m[1]), ' · 누르면 원래 크기'), img);
-    f.style.setProperty('--w', Math.min(100, realWidth(m[1], size[0]) / wide * 100) + '%'); img.onclick = () => f.classList.toggle('full'); picture(img, m[2]); out.push(f);
+    f.style.setProperty('--w', Math.min(100, realWidth(m[1], size[0]) / wide * 100) + '%'); img.onclick = () => f.classList.toggle('full'); picture(img, m[2]); f.alt = m[1]; f.dataset.file = m[2]; out.push(f);
   }
   flush();
-  for (let i = 0; i < out.length; i++) if (out[i].className === 'phone') { let n = i; while (n < out.length && out[n].className === 'phone') n++; out.splice(i, 0, $('div', { className: 'phones' }, ...out.splice(i, n - i))); } // 이어진 스마트폰 그림은 나란히
+  const same = (a, b) => b && b.alt && isPhone(a.alt) === isPhone(b.alt), tail = (f) => f.alt.replace(/^[^·]*·?/, '').trim();
+  for (let i = 0; i < out.length; i++) { // 이전 그림과 새 시안을 탭 하나로. 이전 그림 아래 설명은 그 탭에 함께 둔다
+    if (!out[i].alt || !isWas(out[i].alt)) continue;
+    const was = []; let n = i;
+    while (same(out[i], out[n]) && isWas(out[n].alt)) { const f = out[n++]; while (out[n] && !out[n].alt && out[n].className === 'text' && out.slice(n).find((x) => x.alt && !(x.className === 'text')) === out.slice(n).find((x) => same(f, x)) && !/^■/.test(out[n].textContent)) f.append(out[n++]); was.push(f); }
+    const now = []; while (same(out[i], out[n]) && isNew(out[n].alt)) now.push(out[n++]);
+    if (now.length) { out.splice(i, n - i, compare([...was, ...now])); continue; }
+    i = n - 1;
+  }
+  for (const f of out.filter((x) => x.alt && isNew(x.alt) && tail(x).includes('·'))) { // 떨어져 있어도 기기와 상태 이름이 같으면 짝이다
+    const was = out.filter((x) => same(f, x) && isWas(x.alt) && tail(x) === tail(f)); if (!was.length) continue;
+    for (const x of was) out.splice(out.indexOf(x), 1); out.splice(out.indexOf(f), 1, compare([...was, f]));
+  }
+  for (let i = 0; i < out.length; i++) if (/phone/.test(out[i].className)) { let n = i; while (n < out.length && /phone/.test(out[n].className)) n++; out.splice(i, 0, $('div', { className: 'phones' }, ...out.splice(i, n - i))); } // 이어진 스마트폰 그림은 나란히
   return out;
 }
 // ---------- 답변: 폰 화면에서만 저장할 수 있다. PC 파일에서는 그 화면으로 가는 단추를 보인다 ----------
@@ -128,10 +153,11 @@ function bar(id, a) {
   return el;
 }
 addEventListener('beforeunload', (e) => { if (!leaving && Object.values(draft).some((x) => Object.keys(x).length)) e.preventDefault(); });
-// ---------- 목록: 작업 하나 = 한 줄. 화면에는 PN 번호 하나만 쓰고, 문서의 T·P 번호는 안에서만 쓴다 ----------
+// ---------- 목록: 작업 하나 = 한 줄. 화면에는 PN 번호 하나만 쓰고, 화면 자료의 T·P는 작업·기획서 구분이다 ----------
 const PATHS = { need: 'M12 3L2 21h20L12 3M12 10v4m0 3v.5', run: 'M4 12a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 12a8 8 0 0 1-14 5l-2-2m0 5v-5h5', idle: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2', ok: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6', go: 'M9 6l6 6-6 6', find: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6' };
 const icon = (n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), l = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); l.setAttribute('d', PATHS[n]); s.append(l); return s; };
 const GROUPS = [['need', '결정필요'], ['run', '진행중'], ['idle', '대기중'], ['ok', '완료']];
+const DONE = ['개발완료', '커밋완료', '배포완료', '기타완료'], LEFT = { 개발완료: '커밋 · 배포 전', 커밋완료: '배포 전' };
 const colored = (e, g) => { e.style.setProperty('--c', `var(--${g})`); return e; };
 const secNo = (k) => { const m = /^(\d+)\. /.exec(k || ''); return m ? m[1].padStart(2, '0') : ''; }, secName = (k) => k.replace(/^\d+\. /, ''); // 구획 "2. 제목" → 02, 제목
 const cut = (s) => (s || '').replace(/^#+ /gm, '').replace(/\s+/g, ' ').trim();
@@ -146,18 +172,19 @@ const decision = (d) => { const wait = d.meta.status === '승인대기'; return 
 function entry(task, plan, asks) {
   const m = (task || plan).meta, st = task ? m.status : '', pk = plan && plan.meta.id, tk = task && m.id;
   const keys = plan ? keysOf(pk) : [], left = keys.filter((k) => !saved(pk, k)), fix = keys.filter((k) => (saved(pk, k) || {}).v === askOf(pk).must[0]);
-  const g = st === '완료' ? 'ok' : st === '완료확인' || left.length || asks.length ? 'need' : st === '진행' ? 'run' : 'idle';
-  const why = g === 'ok' ? '작업 완료' : g === 'need' ? [st === '완료확인' && '완료 확인 필요', asks.length && `결정할 내용 ${asks.length}건`, left.length && '내 검토 필요'].filter(Boolean).join(' · ') : g === 'idle' ? (!task ? '작업 등록 전' : st === '보류' ? '보류' : fix.length ? '수정 반영 전' : '담당 배정 전') : '';
-  const desc = st === '완료확인' ? '완료 확인 요청: ' + cut(task.sections['현재 상태']) : g === 'need' && left.length ? '확인할 화면: ' + left.map((k) => [secNo(k), secName(k)].filter(Boolean).join(' ')).join(', ') : task ? cut(task.sections['목표']) : '';
+  const g = DONE.includes(st) ? 'ok' : st === '완료확인' || left.length || asks.length ? 'need' : st === '진행' ? 'run' : 'idle';
+  const why = g === 'ok' ? LEFT[st] || '' : g === 'need' ? [st === '완료확인' && `${m.ask} 승인 필요`, asks.length && `결정할 내용 ${asks.length}건`, left.length && '내 검토 필요'].filter(Boolean).join(' · ') : g === 'idle' ? (!task ? '작업 등록 전' : st === '보류' ? '보류' : fix.length ? '수정 반영 전' : '담당 배정 전') : '';
+  const desc = st === '완료확인' ? `${m.ask} 승인 요청: ` + cut(task.sections['현재 상태']) : g === 'need' && left.length ? '확인할 화면: ' + left.map((k) => [secNo(k), secName(k)].filter(Boolean).join(' ')).join(', ') : task ? cut(task.sections['목표']) : '';
   return { task, plan, pk, tk, id: task ? 'PN-' + tk.replace(/^\D+/, '') : pk, title: (plan || task).meta.title, project: m.project, at: [m.updated, plan ? plan.meta.updated : ''].sort().pop(), g, keys, left, fix, asks, why, desc,
     who: st === '진행' ? worker(m) : '', quiet: st === '진행' && hours(m.updated) > 2 ? `${Math.floor(hours(m.updated))}시간 동안 기록 없음` : '', wait: [pk, tk].some((k) => (sent[k] || []).length) };
 }
 const worker = (m) => `${m.owner.replace(/-[0-9a-f]{6}$/, '').split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} · ${m.model || '모델 미확인'}`; // 담당 키는 보이지 않는다
 const wanted = () => (/^pn-\d{4,}-(\d{2})$/i.exec(q) || [])[1] || '';
+const before = (d) => d ? d.meta.was || d.meta.id : ''; // 2026-12-31에 PN으로 합치기 전 번호
 function hit(x) { // 번호로 찾으면 그 번호만, 글로 찾으면 제목과 내용 전체에서 찾는다
   if (!q) return true;
-  const m = /^(?:(pn|t|p)-)?0*(\d+)(?:-(\d{2}))?\s*번?$/i.exec(q);
-  if (m) { const key = { t: x.tk, p: x.pk }[(m[1] || '').toLowerCase()] || (/^[tp]$/i.test(m[1] || '') || !x.task ? '' : x.id); return Boolean(key) && +key.replace(/^\D+/, '') === +m[2] && (!m[3] || x.keys.some((k) => secNo(k) === m[3])); }
+  const m = /^(?:(pn|t|p)-)?0*(\d+)(?:-(\d{2}))?\s*번?$/i.exec(q), kind = m && (m[1] || '').toLowerCase();
+  if (m) { const key = kind === 't' ? before(x.task) : kind === 'p' ? before(x.plan) : x.task && x.id; return Boolean(key) && +key.replace(/^\D+/, '') === +m[2] && (!m[3] || x.keys.some((k) => secNo(k) === m[3])); }
   return JSON.stringify([x.id, name(x.project), x.who, ...[x.task, x.plan, x.d, ...x.asks].filter(Boolean).map((d) => [d.meta, d.sections])]).toLowerCase().includes(q.toLowerCase());
 }
 function rowOf(x) {
@@ -165,7 +192,7 @@ function rowOf(x) {
   const first = x.plan ? base + (part ? '-' + part : '') : base + (x.task ? '/progress' : ''), confirm = x.task && x.task.meta.status === '완료확인' && !x.left.length;
   const chips = [...x.asks.map((d) => $('a', { href: '#' + d.meta.id, textContent: '결정: ' + d.meta.title })), ...(x.g === 'ok' ? [] : x.fix).map((k) => $('a', { href: base + (secNo(k) ? '-' + secNo(k) : ''), textContent: `수정요청 ${secNo(k)} ${secName(k)}` }))];
   const info = $('div', { className: 'info' }, $('div', { className: 'idline' }, ...maybe(x.task, $('span', { className: 'no', textContent: x.id })), $('span', { textContent: name(x.project) }), $('a', { className: 'name', href: first, textContent: x.title })), $('p', { className: 'desc', textContent: x.desc }), ...maybe(chips.length, $('div', { className: 'chips' }, ...chips)));
-  const status = $('div', { className: 'status' }, $('span', { className: 'badge' }, icon(x.g), label), ...maybe(x.why, $('span', { className: ['내 검토 필요', '작업 완료'].includes(x.why) ? 'same' : '', textContent: x.why })), ...maybe(x.who, $('span', { className: 'who', textContent: x.who })), ...maybe(x.quiet, $('span', { className: 'bad', textContent: x.quiet })), ...maybe(x.wait, $('span', { textContent: '저장한 답변을 PC가 기록하기를 기다리는 중' })));
+  const status = $('div', { className: 'status' }, $('span', { className: 'badge' }, icon(x.g), x.g === 'ok' ? x.task.meta.status : label), ...maybe(x.why, $('span', { className: x.why === '내 검토 필요' ? 'same' : '', textContent: x.why })), ...maybe(x.who, $('span', { className: 'who', textContent: x.who })), ...maybe(x.quiet, $('span', { className: 'bad', textContent: x.quiet })), ...maybe(x.wait, $('span', { textContent: '저장한 답변을 PC가 기록하기를 기다리는 중' })));
   const good = $('i'), red = $('em'), res = $('b', { textContent: x.left.length ? `미답변 ${x.left.length}개` : x.fix.length ? `수정요청 ${x.fix.length}개` : '전체 확인' });
   good.style.width = (total ? (done - x.fix.length) / total * 100 : 0) + '%'; red.style.width = (total ? x.fix.length / total * 100 : 0) + '%'; res.style.color = `var(--${x.left.length ? 'need' : x.fix.length ? 'fix' : 'ok'})`;
   const prog = $('div', { className: 'prog' }, ...(total ? [$('div', {}, $('span', { textContent: `답변 ${done} / ${total}` }), res), $('div', { className: 'track' }, good, red)] : [$('div', { textContent: x.task ? '기획서 없음' : '' })]));
@@ -174,23 +201,24 @@ function rowOf(x) {
 }
 let sel = '';
 function home() {
-  const info = $('p', { className: 'sub' }), stats = $('div', { className: 'stats' }), list = $('div'), all = $('button', { type: 'button', className: 'all' });
+  const info = $('p', { className: 'sub' }), stats = $('div', { className: 'stats' }), list = $('div'), split = $('p', { className: 'split' }), all = $('button', { type: 'button', className: 'all' });
   const s = $('input', { type: 'search', placeholder: '번호·제목 검색', value: q, oninput: () => { q = s.value.trim(); draw(); } }); s.setAttribute('aria-label', '번호, 제목, 내용 검색');
   const proj = $('select', { onchange: () => { project = proj.value; sel = ''; draw(); } }, $('option', { value: '', textContent: '모든 프로젝트' }), ...hub.projects.map((x) => $('option', { value: x.meta.id, textContent: x.meta.name }))); proj.value = project; proj.setAttribute('aria-label', '프로젝트');
   const reset = (every) => { sel = ''; q = s.value = ''; if (every) project = proj.value = ''; draw(); }; all.onclick = () => reset();
   const draw = () => {
     const mine = entries().filter((x) => !project || x.project === project), of = (g) => mine.filter((x) => x.g === g), hold = of('idle').filter((x) => x.why === '보류').length;
     info.replaceChildren(`전체 ${mine.length}건 중 `, $('b', { textContent: of('need').length + '건' }), '에 내 결정이 필요합니다.');
-    const notes = { need: `미답변 ${of('need').reduce((a, x) => a + x.left.length, 0)}개`, run: `담당 AI ${new Set(of('run').map((x) => x.who)).size}개`, idle: hold ? `보류 ${hold}건 포함` : '착수 대기', ok: '작업 완료' };
+    const notes = { need: `미답변 ${of('need').reduce((a, x) => a + x.left.length, 0)}개`, run: `담당 AI ${new Set(of('run').map((x) => x.who)).size}개`, idle: hold ? `보류 ${hold}건 포함` : '착수 대기', ok: DONE.map((s) => `${s.slice(0, 2)} ${of('ok').filter((x) => x.task.meta.status === s).length}`).join(' · ') };
+    split.replaceChildren($('b', { textContent: '완료 ' }), notes.ok); split.hidden = !of('ok').length;
     stats.replaceChildren(...GROUPS.map(([g, label]) => { const b = colored($('button', { type: 'button', className: 'stat', onclick: () => { sel = sel === g ? '' : g; draw(); } }, $('div', { className: 'tag' }, $('i', {}, icon(g)), label), $('div', { className: 'num2' }, $('strong', { textContent: of(g).length }), $('span', { textContent: '건' }), $('small', { textContent: notes[g] }))), g); b.setAttribute('aria-pressed', String(sel === g)); return b; }));
     all.textContent = `전체 보기 (${mine.length})`; all.setAttribute('aria-pressed', String(!sel));
     const seen = mine.filter((x) => (!sel || x.g === sel) && hit(x));
     const old = sel ? [] : hub.decisions.filter((d) => d.meta.status !== '승인대기' && (!project || d.meta.project === project) && hit(decision(d)));
-    list.replaceChildren(...GROUPS.flatMap(([g, label]) => { const r = seen.filter((x) => x.g === g); return maybe(r.length, colored($('section', { className: 'group' }, $('h2', {}, label, $('span', { textContent: r.length })), ...r.map(rowOf)), g)); }),
+    list.replaceChildren(...GROUPS.flatMap(([g, label]) => { const r = seen.filter((x) => x.g === g); return maybe(r.length, colored($('section', { className: 'group' }, $('h2', {}, label, $('span', { textContent: r.length })), ...(g === 'ok' ? DONE.flatMap((s) => { const y = r.filter((x) => x.task.meta.status === s); return maybe(y.length, $('h3', { className: 'step' }, s, $('span', { textContent: y.length })), ...y.map(rowOf)); }) : r.map(rowOf))), g)); }),
       ...maybe(!seen.length, $('div', { className: 'empty' }, '조건에 맞는 항목이 없습니다.', $('button', { type: 'button', textContent: '전체 보기', onclick: () => reset(true) }))),
       ...maybe(old.length, $('details', { open: Boolean(q) }, $('summary', { textContent: `지난 결정 ${old.length}건` }), $('div', { className: 'chips' }, ...old.map((d) => $('a', { href: '#' + d.meta.id, textContent: `${d.meta.title} · ${d.meta.status}` }))))));
   };
-  main.replaceChildren($('div', { className: 'intro' }, $('div', {}, $('h1', { textContent: '기획서 진행 현황' }), info), proj), stats, $('div', { className: 'tools' }, all, $('label', { className: 'find' }, icon('find'), s)), list); draw();
+  main.replaceChildren($('div', { className: 'intro' }, $('div', {}, $('h1', { textContent: '기획서 진행 현황' }), info), proj), stats, split, $('div', { className: 'tools' }, all, $('label', { className: 'find' }, icon('find'), s)), list); draw();
 }
 // ---------- 창: 한 번호의 시안, 진행 상황, 에이전트 전달을 함께 본다 ----------
 const win = document.getElementById('win'), at = {}; let shown = ''; // at: 번호마다 마지막에 본 세부 항목
@@ -201,7 +229,7 @@ function openWin(x, no, tab) {
   const add = (d, ks, label = (k) => k) => { for (const k of ks) body.append($('h3', { textContent: label(k) }), ...text(d.sections[k])); };
   const basis = (d) => { if (d.meta.approval) body.append($('h3', { textContent: '승인 근거' }), $('p', { className: 'text', textContent: d.meta.approval })); };
   out.push($('div', { className: 'wtop' }, $('span', { textContent: (x.task ? x.id + ' ' : '') + x.title }), $('button', { type: 'button', textContent: '닫기', onclick: leave })));
-  out.push(colored($('div', { className: 'sum' }, $('b', { textContent: [x.d ? x.d.meta.status : GROUPS.find(([g]) => g === x.g)[1], name(x.project), x.who].filter(Boolean).join(' · ') }), $('p', { textContent: x.desc }), ...maybe(x.asks.length, $('div', { className: 'chips' }, ...x.asks.map((d) => $('a', { href: '#' + d.meta.id, textContent: '결정: ' + d.meta.title }))))), x.g));
+  out.push(colored($('div', { className: 'sum' }, $('b', { textContent: [x.d ? x.d.meta.status : x.g === 'ok' ? x.task.meta.status : GROUPS.find(([g]) => g === x.g)[1], name(x.project), x.who].filter(Boolean).join(' · ') }), $('p', { textContent: x.desc }), ...maybe(x.asks.length, $('div', { className: 'chips' }, ...x.asks.map((d) => $('a', { href: '#' + d.meta.id, textContent: '결정: ' + d.meta.title }))))), x.g));
   if (x.d) { askKey = x.id; add(x.d, ['결정할 내용']); if (askOf(askKey)) body.append(answer(askKey, '답변')); else add(x.d, ['결정']); basis(x.d); }
   else {
     if (!x.plan) tab = 'progress'; else if (!x.task && tab === 'progress') tab = '';
@@ -231,7 +259,7 @@ function openWin(x, no, tab) {
 }
 function route() { // 주소: #PN-0001, #PN-0001-02, #PN-0001/progress, #PN-0001/agent, #D-0001. 이전 T·P 번호 주소도 연다
   const m = /^#((PN|T|P|D)-\d{4,})(?:-(\d{2}))?(?:\/(progress|agent))?$/.exec(location.hash); let x;
-  if (m) { x = entries().find((e) => [e.id, e.tk, e.pk].includes(m[1])); const d = !x && hub.decisions.find((e) => e.meta.id === m[1]); if (d) x = decision(d); }
+  if (m) { x = entries().find((e) => [e.id, before(e.task), before(e.plan)].includes(m[1])); const d = !x && hub.decisions.find((e) => e.meta.id === m[1]); if (d) x = decision(d); }
   if (x) return openWin(x, m[3], m[4] || (m[2] === 'T' ? 'progress' : ''));
   paint = () => {}; shown = ''; if (win.open) win.close(); home();
 }
